@@ -4,8 +4,12 @@ export const TOTAL_PAGES = 604;
 
 export async function loadQuran(r = 'hafs') {
   if (cache[r]) return cache[r];
-  const res = await fetch(`./data/${r}.json`);
-  cache[r] = await res.json();
+  if (import.meta.env.VITE_SINGLE === '1') {
+    cache[r] = r === 'warsh' ? (await import('../public/data/warsh.json')).default : (await import('../public/data/hafs.json')).default;
+  } else {
+    const res = await fetch(`./data/${r}.json`);
+    cache[r] = await res.json();
+  }
   return cache[r];
 }
 export const getCached = (r) => cache[r];

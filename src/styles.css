@@ -403,3 +403,5 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .ram-row { display: flex; justify-content: space-around; border-top: 1px solid rgba(212, 175, 90, .25); padding-top: 8px; } .ram-row b { color: var(--gold-l); font-size: 18px; }
 .ramadan .tabbar .tab.on { color: #c9a24c; }
 .ramadan .tile .ti { background: linear-gradient(145deg, #1c3566, #0b1a33); }
+
+.cur-loc { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(212,175,90,.14); margin-bottom: 8px; color: var(--accent); } .cur-loc b { display: block; color: var(--text); } .cur-loc small { display: block; color: var(--muted); font-size: 12px; } .cur-loc .ltr { direction: ltr; text-align: right; }

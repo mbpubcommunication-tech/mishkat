@@ -1,3 +1,4 @@
+import { bgUrl } from '../assets.js';
 import { S } from '../store.js';
 import { PRAYERS, TV_MESSAGES, ATHKAR } from '../data.js';
 import { timesFor, fmtTime, hijri, gregorian, tzParts, isRamadan, hijriNum } from '../prayer.js';
@@ -171,11 +172,11 @@ export function applyTvBg(root) {
   const v = currentBg();
   root.querySelector('.tv')?.classList.toggle('has-img', v !== 'pattern');
   if (v === 'pattern') { el.style.backgroundImage = ''; el.innerHTML = patternSVG('tvp', 0.1); }
-  else { el.innerHTML = ''; el.style.backgroundImage = `url(./bg/${v}.jpg)`; }
+  else { el.innerHTML = ''; el.style.backgroundImage = `url(${bgUrl(v + '.jpg')})`; }
 }
 export function bgPicker(onDone) {
   const html = `<div class="bg-grid">${BGS.map(([k, n, d]) => `<button class="bg-sw ${ (S.tvBg || 'auto') === k ? 'on' : ''}" data-k="${k}">
-    <span class="bg-th ${k}" ${k.startsWith('bg') ? `style="background-image:url(./bg/${k}-thumb.jpg)"` : ''}>${k === 'auto' ? '🌙' : ''}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div>`;
+    <span class="bg-th ${k}" ${k.startsWith('bg') ? `style="background-image:url(${bgUrl(k + '-thumb.jpg')})"` : ''}>${k === 'auto' ? '🌙' : ''}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div>`;
   sheet('خلفية الشاشة', html, (w, close) => {
     w.querySelector('.bg-grid').onclick = (e) => {
       const b = e.target.closest('.bg-sw'); if (!b) return;

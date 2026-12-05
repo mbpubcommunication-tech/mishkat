@@ -1,3 +1,4 @@
+import { bgUrl } from '../assets.js';
 import { S, save } from '../store.js';
 import { PRAYERS, CITIES, METHODS } from '../data.js';
 import { timesFor, nextPrayer, prevPrayerTime, fmtTime, fmtDur, hijri, gregorian, isRamadan, hijriNum } from '../prayer.js';
@@ -13,7 +14,7 @@ export function renderHome(root) {
   const k = khatmaToday();
   const ram = isRamadan();
   root.innerHTML = `
-  <section class="hero ${ram ? 'ramadan' : ''}" ${ram ? `style="background-image:linear-gradient(180deg,rgba(5,12,30,.25),rgba(5,12,30,.78)),url(./bg/bg1.jpg)"` : ''}>
+  <section class="hero ${ram ? 'ramadan' : ''}" ${ram ? `style="background-image:linear-gradient(180deg,rgba(5,12,30,.25),rgba(5,12,30,.78)),url(${bgUrl('bg1.jpg')})"` : ''}>
     <div class="hero-bg">${ram ? '' : patternSVG('hp', 0.13)}</div>
     ${ram ? `<div class="lanterns">${lanternSVG(0)}${lanternSVG(1)}${lanternSVG(2)}</div>` : ''}
     <div class="hero-top">
@@ -106,11 +107,11 @@ export function renderHome(root) {
 }
 
 export function locationSheet(onDone) {
-  const html = `
+  const html = `${S.loc ? `<div class="cur-loc">${ic('pin', 18)}<div><b>${esc(S.loc.name)}</b><small>${esc([S.loc.region, S.loc.near ? 'قرب ' + S.loc.near : ''].filter(Boolean).join(' · '))}</small><small class="ltr">${S.loc.lat}, ${S.loc.lng}</small></div></div>` : ''}
     <button class="btn gold block" id="gps">${ic('pin')} تحديد موقعي بدقة (GPS)</button>
     <button class="btn block" id="ipb">${ic('tv', 18)} تحديد تلقائي عبر الإنترنت (للتلفاز)</button>
-    <div class="or">أو ابحث عن أي مدينة أو قرية في العالم</div>
-    <div class="search">${ic('search', 18)}<input id="cq" placeholder="مثال: وهران، Lyon، جاكرتا…" autocomplete="off"></div>
+    <div class="or">أو ابحث عن مدينتك أو بلديتك أو قريتك (أو الرمز البريدي)</div>
+    <div class="search">${ic('search', 18)}<input id="cq" placeholder="مثال: Créteil، 93200، وهران…" autocomplete="off"></div>
     <div class="city-list" id="cl"></div>`;
   sheet('الموقع', html, (w, close) => {
     const cl = $('#cl', w);
@@ -145,7 +146,7 @@ export function locationSheet(onDone) {
     cl.onclick = (e) => {
       const b = e.target.closest('.city'); if (!b) return;
       const c = results[+b.dataset.i];
-      apply({ lat: c.lat, lng: c.lng, name: c.name, tz: c.tz }, c.method || methodFor(c.cc));
+      apply({ lat: c.lat, lng: c.lng, name: c.name, region: c.sub, tz: c.tz }, c.method || methodFor(c.cc));
     };
     $('#gps', w).onclick = async () => {
       const btn = $('#gps', w); btn.textContent = 'جارٍ تحديد موقعك بدقة…';
@@ -156,7 +157,7 @@ export function locationSheet(onDone) {
         let method;
         if (g?.cc) method = methodFor(g.cc);
         else { let best = CITIES[0], bd = 1e9; for (const c of CITIES) { const d = (c[2] - lat) ** 2 + (c[3] - lng) ** 2; if (d < bd) { bd = d; best = c; } } method = best[4]; }
-        apply({ lat, lng, name: g?.name || 'موقعي الحالي', country: g?.country, tz: deviceTz(), auto: 'gps' }, method, `📍 ${g?.name || 'تم تحديد موقعك'}${g?.country ? '، ' + g.country : ''}`);
+        apply({ lat, lng, name: g?.name || 'موقعي الحالي', region: g?.region, near: g?.near, country: g?.country, tz: deviceTz(), auto: 'gps' }, method, `📍 ${g?.name || 'تم تحديد موقعك'}${g?.region ? '، ' + g.region : ''}`);
       } catch { toast('تعذّر GPS – جرّب التحديد عبر الإنترنت أو ابحث عن مدينتك'); btn.innerHTML = `${ic('pin')} حاول مرة أخرى`; }
     };
     $('#ipb', w).onclick = async () => {
@@ -196,9 +197,9 @@ export async function refreshLocation() {
   try {
     const p = S.loc.auto === 'gps' ? await getPosition() : await ipLocate();
     const dKm = Math.hypot((p.lat - S.loc.lat) * 111, (p.lng - S.loc.lng) * 111 * Math.cos(p.lat * Math.PI / 180));
-    if (dKm < 3) return;
+    if (dKm < 1.5) return;
     const g = S.loc.auto === 'gps' ? await reverseGeocode(p.lat, p.lng) : p;
-    S.loc = { ...S.loc, lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), name: g?.name || S.loc.name, country: g?.country, tz: deviceTz() };
+    S.loc = { ...S.loc, lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), name: g?.name || S.loc.name, region: g?.region, near: g?.near, country: g?.country, tz: deviceTz() };
     if (g?.cc) S.method = methodFor(g.cc);
     save(); scheduleAdhan(); toast(`📍 تم تحديث موقعك: ${S.loc.name}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
