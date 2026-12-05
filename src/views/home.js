@@ -7,7 +7,7 @@ import { logoSVG } from '../logo.js';
 import { patternSVG } from '../splash.js';
 import { $, $$, go, sheet, toast, esc } from '../ui.js';
 import { getPosition, scheduleAdhan, vibrate } from '../native.js';
-import { reverseGeocode, ipLocate, searchPlaces, methodFor, deviceTz } from '../geo.js';
+import { reverseGeocode, ipLocate, searchPlaces, searchOffline, methodFor, deviceTz } from '../geo.js';
 import { khatmaToday } from './khatma.js';
 
 export function renderHome(root) {
@@ -128,20 +128,29 @@ export function locationSheet(onDone) {
     const local = (q = '') => CITIES.filter((c) => !q || c[0].includes(q) || c[1].includes(q)).map((c) => ({ name: c[0], sub: c[1], lat: c[2], lng: c[3], method: c[4], tz: undefined }));
     results = local(); draw();
     let tm = null, seq = 0;
+    let status = '';
+    const merge = (base, extra) => {
+      const out = [...base];
+      for (const r of extra) if (!out.some((x) => Math.abs(x.lat - r.lat) < 0.03 && Math.abs(x.lng - r.lng) < 0.03)) out.push(r);
+      return out;
+    };
     $('#cq', w).oninput = (e) => {
       const q = e.target.value.trim();
-      results = local(q); draw();
+      results = local(q); status = ''; draw();
       clearTimeout(tm);
       if (q.length < 2) return;
+      const my = ++seq;
       tm = setTimeout(async () => {
-        const my = ++seq;
+        // 1) بحث فوري بدون إنترنت
+        try { const off = await searchOffline(q); if (my !== seq) return; results = merge(results, off); draw(); } catch {}
+        // 2) بحث على الإنترنت (يضيف الأحياء والرمز البريدي)
+        cl.insertAdjacentHTML('beforeend', '<p class="muted center srch">جارٍ البحث على الإنترنت…</p>');
         try {
           const r = await searchPlaces(q);
           if (my !== seq) return;
-          const seen = new Set(results.map((x) => x.name + x.sub));
-          results = [...results, ...r.filter((x) => !seen.has(x.name + x.sub))]; draw();
-        } catch {}
-      }, 350);
+          results = merge(r, results); draw();
+        } catch { if (my === seq) { draw(); if (!results.length) cl.innerHTML = '<p class="muted center">لا توجد نتائج دون إنترنت – جرّب الاسم بالحروف اللاتينية</p>'; } }
+      }, 300);
     };
     cl.onclick = (e) => {
       const b = e.target.closest('.city'); if (!b) return;

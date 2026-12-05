@@ -97,6 +97,6 @@ export function renderMore(root) {
   $('#locB', root).onclick = () => locationSheet();
   $('#shareB', root).onclick = async () => { try { await navigator.share({ title: 'مشكاة', text: 'تطبيق مشكاة: مصحف بروايتي حفص وورش، مواقيت الصلاة، أذكار، وشاشة للمسجد', url: location.origin + location.pathname }); } catch {} };
   $('#aboutB', root).onclick = () => sheet('عن مِشْكَاة', `<p>﴿ ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ مَثَلُ نُورِهِۦ كَمِشۡكَوٰةٖ فِيهَا مِصۡبَاحٌۖ ﴾</p>
-    <p class="muted">نص المصحف وخطوطه (حفص وورش) من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات الصوتية من موقع mp3quran.net. حساب المواقيت بمكتبة Adhan.</p>
+    <p class="muted">نص المصحف وخطوطه (حفص وورش) من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات الصوتية من موقع mp3quran.net. حساب المواقيت بمكتبة Adhan. قاعدة المدن من GeoNames (CC BY 4.0) والخرائط من OpenStreetMap.</p>
     <p class="center"><b>إنشاء: شريف بوزيد</b></p><p class="center gold-t">صدقة جارية على روح والدي – اللهم اغفر له وارحمه، واجعل قبره روضة من رياض الجنة.</p><p class="muted center">لا إعلانات ولا تتبّع.</p>`);
 }

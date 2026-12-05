@@ -76,3 +76,28 @@ export async function searchPlaces(q) {
   for (const r of out) { if (seen.some((s) => Math.abs(s.lat - r.lat) < 0.02 && Math.abs(s.lng - r.lng) < 0.02)) continue; seen.push(r); res.push(r); }
   return res;
 }
+
+// ——— بحث بدون إنترنت: أكثر من 110 ألف مدينة وبلدية وقرية (GeoNames) ———
+let PLACES = null;
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[-'’]/g, ' ').trim();
+let regionNames = null;
+export function countryAr(cc) {
+  try { regionNames = regionNames || new Intl.DisplayNames(['ar'], { type: 'region' }); return regionNames.of(cc); } catch { return cc; }
+}
+async function loadPlaces() {
+  if (PLACES) return PLACES;
+  let txt;
+  if (import.meta.env.VITE_SINGLE === '1') txt = (await import('../public/data/places.txt?raw')).default;
+  else txt = await (await fetch('./data/places.txt')).text();
+  PLACES = txt.split('\n').map((l) => { const [n, cc, la, lo] = l.split('\t'); return [n, cc, +la, +lo, norm(n)]; });
+  return PLACES;
+}
+export async function searchOffline(q, limit = 15) {
+  const P = await loadPlaces(); const k = norm(q); if (k.length < 2) return [];
+  const starts = [], contains = [];
+  for (const p of P) {
+    if (p[4].startsWith(k)) { starts.push(p); if (starts.length >= limit) break; }
+    else if (contains.length < limit && p[4].includes(k)) contains.push(p);
+  }
+  return [...starts, ...contains].slice(0, limit).map((p) => ({ name: p[0], sub: countryAr(p[1]), lat: p[2], lng: p[3], cc: p[1] }));
+}
