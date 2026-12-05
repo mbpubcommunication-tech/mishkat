@@ -47,10 +47,11 @@ export function renderHome(root) {
     <a class="tile" href="#/khatma"><span class="ti">${ic('khatma', 26)}</span><b>ختمتي</b><small>${k ? `اليوم ${k.dayNo}/${k.days}` : 'ابدأ ختمة'}</small></a>
     <a class="tile" href="#/athkar"><span class="ti">${ic('beads', 26)}</span><b>الأذكار</b><small>الصباح والمساء</small></a>
     <a class="tile" href="#/qibla"><span class="ti">${ic('qibla', 26)}</span><b>القبلة</b><small>البوصلة</small></a>
-    <a class="tile" href="#/tasbih"><span class="ti">${ic('star', 26)}</span><b>المسبحة</b><small>${S.tasbih.total} تسبيحة</small></a>
+    <a class="tile" href="#/mosques"><span class="ti">${ic('mosque', 26)}</span><b>المساجد</b><small>${S.myMosque ? esc(S.myMosque.name).slice(0, 18) : 'القريبة منك'}</small></a>
     <a class="tile" href="#/tv"><span class="ti">${ic('tv', 26)}</span><b>شاشة المسجد</b><small>للتلفاز</small></a>
   </section>
 
+  ${S.myMosque ? `<a class="card wird alt mm-home" href="#/mosques"><div><small>مسجدي</small><b>${esc(S.myMosque.name)}</b><small id="mmNext"></small></div><span class="go">${ic('fwd')}</span></a>` : ''}
   ${k ? `<a class="card wird" href="#/read/${S.khatma.riwaya}/${k.from}">
     <div><small>وردك اليوم</small><b>من صفحة ${k.from} إلى ${k.to}</b><div class="bar"><i style="width:${k.progress}%"></i></div><small>${k.progress}% من الختمة</small></div>
     <span class="go">${ic('fwd')}</span></a>` : ''}
@@ -99,6 +100,8 @@ export function renderHome(root) {
       else { const tm = timesFor(new Date(now.getTime() + 864e5)); label = 'السحور – الإمساك بعد'; target = new Date(tm.fajr.getTime() - 10 * 6e4); }
       $('#ramL', root).textContent = label; $('#ramC', root).textContent = fmtDur(target - now);
     }
+    const mn = $('#mmNext', root);
+    if (mn && np.key !== 'sunrise') { const iq = new Date(np.time.getTime() + (S.mosque.iqama[np.key] || 0) * 6e4); mn.textContent = `إقامة ${np.ar}: ${fmtTime(iq)}`; }
     if (now.getSeconds() === 0) draw();
   };
   tick();

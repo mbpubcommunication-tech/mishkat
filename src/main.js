@@ -22,6 +22,7 @@ import { renderAthkarList, renderAthkar } from './views/athkar.js';
 import { renderQibla, renderTasbih, renderMore } from './views/tools.js';
 import { renderSettings } from './views/settings.js';
 import { renderTV } from './views/tv.js';
+import { renderMosques } from './views/mosques.js';
 
 const app = $('#app');
 let cleanup = null;
@@ -63,6 +64,7 @@ async function route() {
     case 'qibla': cleanup = renderQibla(root); break;
     case 'tasbih': cleanup = renderTasbih(root); break;
     case 'more': cleanup = renderMore(root); break;
+    case 'mosques': cleanup = renderMosques(root); break;
     case 'settings': cleanup = renderSettings(root); break;
     case 'tv': cleanup = renderTV(root); break;
     default: cleanup = renderHome(root);

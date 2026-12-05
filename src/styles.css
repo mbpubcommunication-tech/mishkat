@@ -16,6 +16,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
+html { background: var(--bg); }
 body { background: var(--bg); color: var(--text); font-family: var(--f-ui); font-size: 16px; line-height: 1.6; direction: rtl; overscroll-behavior-y: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -405,3 +406,22 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .ramadan .tile .ti { background: linear-gradient(145deg, #1c3566, #0b1a33); }
 
 .cur-loc { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(212,175,90,.14); margin-bottom: 8px; color: var(--accent); } .cur-loc b { display: block; color: var(--text); } .cur-loc small { display: block; color: var(--muted); font-size: 12px; } .cur-loc .ltr { direction: ltr; text-align: right; }
+
+/* ——— المساجد ——— */
+.btn.sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; gap: 4px; }
+.mlist { display: flex; flex-direction: column; gap: 8px; }
+.mrow { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.mrow.mine { border-color: var(--gold); background: linear-gradient(90deg, var(--surface), rgba(212, 175, 90, .12)); }
+.mic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #11573f, #08321f); color: var(--gold-l); }
+.minfo { flex: 1; min-width: 0; } .minfo b { display: block; font-size: 16px; } .minfo small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mact { display: flex; gap: 6px; }
+.mmap { height: 62vh; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); z-index: 0; }
+.leaflet-container { font-family: var(--f-ui); }
+.pin-me i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #2f80ed; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(47, 128, 237, .25); }
+.pin-m svg { width: 30px; height: 30px; fill: #0f4d3a; stroke: #d4af5a; stroke-width: 1.2; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.pin-m.mine svg { fill: #d4af5a; stroke: #0f4d3a; }
+.osm { font-size: 11px; margin-top: 8px; }
+.my-mosque .mm-h { display: flex; align-items: center; gap: 10px; } .my-mosque .mm-h > div { flex: 1; } .my-mosque .mm-h small { color: var(--gold-d); font-weight: 700; } .my-mosque .mm-h b { display: block; font-size: 17px; }
+.mm-times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
+.mm-times > div { background: var(--surface-2); border-radius: 12px; padding: 8px 2px; } .mm-times span { display: block; font-size: 13px; color: var(--muted); } .mm-times b { display: block; font-size: 16px; } .mm-times small { display: block; font-size: 10.5px; color: var(--gold-d); }
+.sm-t { font-size: 12px; margin: 8px 0 0; }

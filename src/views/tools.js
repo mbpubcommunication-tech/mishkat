@@ -86,6 +86,7 @@ export function renderMore(root) {
   root.innerHTML = `${header('المزيد', { back: false })}
   <div class="more-brand">${logoSVG({ id: 'ml' })}<b>مِشْكَاة</b><small>الإصدار 1.0 · إنشاء شريف بوزيد</small><p class="sadaqa">صدقة جارية على روح والدي<br><span>اللهم اغفر له وارحمه</span></p></div>
   <div class="list">
+    <a class="li" href="#/mosques">${ic('mosque')}<span>المساجد القريبة ومسجدي</span>${ic('fwd', 18)}</a>
     <a class="li" href="#/qibla">${ic('qibla')}<span>اتجاه القبلة</span>${ic('fwd', 18)}</a>
     <a class="li" href="#/tasbih">${ic('star')}<span>المسبحة الإلكترونية</span>${ic('fwd', 18)}</a>
     <a class="li" href="#/tv">${ic('tv')}<span>شاشة المسجد (التلفاز)</span>${ic('fwd', 18)}</a>

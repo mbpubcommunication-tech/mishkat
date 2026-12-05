@@ -26,6 +26,7 @@ const DEFAULTS = {
     tvOnStart: false,
     adhanSound: true,
   },
+  myMosque: null,
   ramadanTheme: 'auto', // auto | on | off
   tvBg: 'auto', // auto | pattern | bg1..bg4
   onboarded: false,
