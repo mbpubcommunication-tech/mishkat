@@ -1,8 +1,7 @@
-import '@fontsource/tajawal/400.css';
-import '@fontsource/tajawal/500.css';
-import '@fontsource/tajawal/700.css';
-import '@fontsource/reem-kufi/500.css';
-import '@fontsource/reem-kufi/700.css';
+import '@fontsource/readex-pro/400.css';
+import '@fontsource/readex-pro/500.css';
+import '@fontsource/readex-pro/600.css';
+import '@fontsource/readex-pro/700.css';
 import '@fontsource/aref-ruqaa/700.css';
 import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';

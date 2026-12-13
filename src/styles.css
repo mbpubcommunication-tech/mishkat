@@ -7,7 +7,7 @@
   --bg: #f5efe1; --surface: #fffdf7; --surface-2: #f9f3e4; --text: #1b2922; --muted: #6b766f; --line: rgba(15, 77, 58, .12);
   --accent: var(--em-700); --accent-t: #fff; --shadow: 0 6px 24px rgba(6, 42, 32, .09);
   --radius: 20px; --tabbar: 68px;
-  --f-ui: 'Tajawal', system-ui, sans-serif; --f-head: 'Reem Kufi', 'Tajawal', sans-serif; --f-cal: 'Aref Ruqaa', 'Amiri', serif; --f-ath: 'Amiri', serif;
+  --f-ui: 'Readex Pro', system-ui, sans-serif; --f-head: 'Readex Pro', system-ui, sans-serif; --f-cal: 'Aref Ruqaa', 'Amiri', serif; --f-ath: 'Amiri', serif;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
 }
 [data-theme='dark'] {
@@ -78,7 +78,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 
 /* ——— common ——— */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 12px; position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--bg) 75%, transparent); }
-.topbar h1 { font-family: var(--f-head); font-weight: 700; font-size: 22px; margin: 0; flex: 1; text-align: center; color: var(--accent); }
+.topbar h1 { font-family: var(--f-head); font-weight: 700; letter-spacing: -.3px; font-size: 22px; margin: 0; flex: 1; text-align: center; color: var(--accent); }
 .icon-btn { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
 .icon-btn.on { color: var(--gold-d); background: #fbf0d0; }
 [data-theme='dark'] .icon-btn.on { background: rgba(212, 175, 90, .2); color: var(--gold); }
