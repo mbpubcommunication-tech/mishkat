@@ -23,6 +23,8 @@ import { renderSettings } from './views/settings.js';
 import { renderTV } from './views/tv.js';
 import { renderMosques } from './views/mosques.js';
 import { checkUpdate } from './update.js';
+import { startI18n } from './i18n.js';
+import { languageSheet } from './views/home.js';
 
 const app = $('#app');
 let cleanup = null;
@@ -75,6 +77,7 @@ async function route() {
 async function boot() {
   applyTheme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+  startI18n();
   spatialNav();
   initNative();
   const tv = isTV();
@@ -84,7 +87,8 @@ async function boot() {
   window.addEventListener('hashchange', route);
   await playSplash();
   await route();
-  if (!S.onboarded || !S.loc) onboarding();
+  if (!S.lang) languageSheet(() => { if (!S.onboarded || !S.loc) onboarding(); });
+  else if (!S.onboarded || !S.loc) onboarding();
   scheduleAdhan();
   refreshLocation();
   setTimeout(() => checkUpdate(), 4000);

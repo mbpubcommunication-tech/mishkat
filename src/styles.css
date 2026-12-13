@@ -17,7 +17,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 html { background: var(--bg); }
-body { background: var(--bg); color: var(--text); font-family: var(--f-ui); font-size: 16px; line-height: 1.6; direction: rtl; overscroll-behavior-y: none; }
+body { background: var(--bg); color: var(--text); font-family: var(--f-ui); font-size: 16px; line-height: 1.6; overscroll-behavior-y: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 input, select, textarea { font: inherit; color: var(--text); }
@@ -111,8 +111,8 @@ input, select, textarea { font: inherit; color: var(--text); }
 .switch:last-child { border-bottom: 0; }
 .switch input { position: absolute; opacity: 0; }
 .switch i { width: 48px; height: 28px; border-radius: 99px; background: rgba(120, 130, 125, .3); position: relative; transition: .25s; flex: none; }
-.switch i::after { content: ''; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: .25s; box-shadow: 0 2px 4px rgba(0, 0, 0, .2); }
-.switch input:checked + i { background: var(--em-600); } .switch input:checked + i::after { right: 23px; }
+.switch i::after { content: ''; position: absolute; top: 3px; inset-inline-end: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: .25s; box-shadow: 0 2px 4px rgba(0, 0, 0, .2); }
+.switch input:checked + i { background: var(--em-600); } .switch input:checked + i::after { inset-inline-end: 23px; }
 .switch input:focus-visible + i { outline: 3px solid var(--gold); outline-offset: 2px; }
 .adj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .mini span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
@@ -121,7 +121,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-d), var(--gold-l)); border-radius: 9px; transition: width .4s; }
 .loader { width: 36px; height: 36px; margin: 40px auto; border: 3px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: rays .8s linear infinite; }
 .empty { text-align: center; color: var(--muted); padding: 40px 20px; } .empty .ic { margin: 0 auto 10px; opacity: .5; }
-.list .li, .li { display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px 16px; background: var(--surface); border-radius: 16px; margin-bottom: 8px; border: 1px solid var(--line); text-align: right; }
+.list .li, .li { display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px 16px; background: var(--surface); border-radius: 16px; margin-bottom: 8px; border: 1px solid var(--line); text-align: start; }
 .li span { flex: 1; font-weight: 600; } .li > .ic:first-child { color: var(--gold-d); } .li > .ic:last-child { color: var(--muted); }
 .card .li { box-shadow: none; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; background: none; }
 .li small { color: var(--muted); font-weight: 400; font-size: 12px; }
@@ -144,7 +144,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 .sheet-body { padding: 4px 18px 20px; overflow-y: auto; }
 .or { text-align: center; color: var(--muted); margin: 12px 0; font-size: 14px; }
 .city-list, .rlist { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; }
-.city { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); text-align: right; }
+.city { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); text-align: start; }
 .city small { color: var(--muted); } .city.on { outline: 2px solid var(--gold); }
 .welcome { text-align: center; } .welcome .logo { width: 96px; margin: 0 auto; } .welcome h2 { font-family: var(--f-head); color: var(--accent); margin: 10px 0 4px; }
 #toast { position: fixed; bottom: calc(var(--tabbar) + 24px + var(--safe-b)); left: 50%; transform: translate(-50%, 20px); background: var(--em-900); color: #f6e7bb; padding: 10px 20px; border-radius: 999px; z-index: 200; opacity: 0; transition: .3s; pointer-events: none; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); max-width: 90vw; text-align: center; }
@@ -312,7 +312,7 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .tv-head { display: flex; justify-content: space-between; align-items: center; padding: 1.6em 3em 0; }
 .tv-brand { display: flex; align-items: center; gap: 1.2em; } .tv-brand .logo { width: 5.5em; height: 5.5em; }
 .tv-brand b { font-family: var(--f-head); font-size: 3.2em; color: var(--gold-l); display: block; line-height: 1.2; } .tv-brand small { font-size: 1.5em; opacity: .75; }
-.tv-dates { text-align: left; } .tv-dates b { display: block; font-size: 2.1em; font-weight: 700; } .tv-dates small { font-size: 1.8em; color: var(--gold-l); }
+.tv-dates { text-align: end; } .tv-dates b { display: block; font-size: 2.1em; font-weight: 700; } .tv-dates small { font-size: 1.8em; color: var(--gold-l); }
 .tv-exit { position: absolute; top: 1em; left: 50%; transform: translateX(-50%); opacity: .2; color: #f6e7bb; padding: .6em; border-radius: 50%; }
 .tv-exit:focus { opacity: 1; background: rgba(255, 255, 255, .15); }
 .tv-mid { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto; align-items: center; padding: 0 3em; column-gap: 3em; }
@@ -438,3 +438,12 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .rc-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #c0392b; color: #fff; flex: none; }
 .rc-main .go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--em-700); color: #fff; }
 .rc-sub { display: block; padding: 9px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* اتجاه اليسار لليمين (فرنسي/إنجليزي) */
+[dir='ltr'] .ic-back, [dir='ltr'] .ic-fwd { transform: scaleX(-1); }
+[dir='ltr'] .reader .ic-back, [dir='ltr'] .reader .ic-fwd { transform: none; }
+.lang-grid { display: grid; gap: 12px; }
+.lang-btn { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 16px; background: var(--surface-2); border: 2px solid var(--line); font-size: 20px; font-weight: 600; }
+.lang-btn.on { border-color: var(--gold); background: rgba(212,175,90,.15); }
+.lang-btn small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.is-tv .lang-btn:focus { outline: 4px solid var(--gold); }

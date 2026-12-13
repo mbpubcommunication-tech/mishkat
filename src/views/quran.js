@@ -3,7 +3,7 @@ import { loadQuran, juzOfPage, surasOfPage, RIWAYAT, TOTAL_PAGES } from '../qura
 import { RECITERS } from '../data.js';
 import { ic } from '../icons.js';
 import { $, $$, go, header, sheet, toast, esc } from '../ui.js';
-import { vibrate } from '../native.js';
+import { vibrate, shareText } from '../native.js';
 import { khatmaToday, markTodayDone } from './khatma.js';
 
 const BASMALA = {
@@ -58,7 +58,7 @@ let audio = null;
 export async function renderReader(root, riwaya = 'hafs', page = 1) {
   if (!RIWAYAT[riwaya]) riwaya = 'hafs';
   page = Math.min(TOTAL_PAGES, Math.max(1, page || 1));
-  root.innerHTML = `<div class="reader paper-${S.paper || 'cream'}" id="rd">
+  root.innerHTML = `<div dir="rtl" class="reader paper-${S.paper || 'cream'}" id="rd">
     <div class="rd-top"><button class="icon-btn" data-back>${ic('back')}</button><div class="rd-title"><b id="rdSura"></b><small id="rdJuz"></small></div><button class="icon-btn" id="bmBtn">${ic('bookmark')}</button></div>
     <div class="page-wrap" id="pw"><div class="page" id="pg"><div class="frame"><div class="pg-head"><span id="phS"></span><span id="phJ"></span></div><div class="pg-text" id="pt"></div><div class="pg-num" id="pn"></div></div></div></div>
     <div class="rd-bottom">
@@ -210,7 +210,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
       <div class="row-btns"><button class="btn" id="cp">نسخ</button><button class="btn" id="sh">${ic('share', 18)} مشاركة</button><button class="btn" id="ls">${ic('play', 18)} استماع للسورة</button></div>`, (w, close) => {
       const full = `﴿${txt}﴾ [${clean(q.suras[s - 1][0])}: ${n}]`;
       $('#cp', w).onclick = async () => { try { await navigator.clipboard.writeText(full); toast('تم النسخ'); } catch { toast('تعذّر النسخ'); } close(); };
-      $('#sh', w).onclick = async () => { try { await navigator.share({ text: full }); } catch { try { await navigator.clipboard.writeText(full); toast('تم النسخ'); } catch {} } close(); };
+      $('#sh', w).onclick = async () => { await shareText(full); close(); };
       $('#ls', w).onclick = () => { startAudio(s); close(); };
       $('#mk', w).onclick = () => {
         S.mark = { riwaya, page, s, n, sura: q.suras[s - 1][0], t: Date.now() }; save(); vibrate(); close();

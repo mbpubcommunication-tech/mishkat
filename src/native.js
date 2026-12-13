@@ -9,6 +9,8 @@ import { KeepAwake } from '@capacitor-community/keep-awake';
 import { S } from './store.js';
 import { timesFor } from './prayer.js';
 import { PRAYERS } from './data.js';
+import { Share } from '@capacitor/share';
+import { t, lang } from './i18n.js';
 
 export const isNative = Capacitor.isNativePlatform();
 
@@ -65,8 +67,8 @@ export async function scheduleAdhan() {
         if (!S.notify[p.key] || t[p.key] <= now) return;
         list.push({
           id: d * 10 + i + 1,
-          title: p.key === 'sunrise' ? 'الشروق' : `حان الآن موعد أذان ${p.ar}`,
-          body: p.key === 'sunrise' ? 'وقت الشروق – انتهى وقت صلاة الفجر' : `${S.loc.name || ''} – حيّ على الصلاة`,
+          title: p.key === 'sunrise' ? t('الشروق') : t(`حان الآن موعد أذان ${p.ar}`),
+          body: p.key === 'sunrise' ? ({ ar: 'وقت الشروق – انتهى وقت صلاة الفجر', fr: 'Lever du soleil – fin du temps de Fajr', en: 'Sunrise – Fajr time has ended' }[lang()]) : `${S.loc.name || ''} – ${{ ar: 'حيّ على الصلاة', fr: 'Venez à la prière', en: 'Come to prayer' }[lang()]}`,
           schedule: { at: t[p.key], allowWhileIdle: true },
           channelId: 'adhan',
           smallIcon: 'ic_stat_icon',
@@ -78,9 +80,27 @@ export async function scheduleAdhan() {
       const [h, m] = S.khatma.remind.split(':').map(Number);
       for (let d = 0; d < 7; d++) {
         const at = new Date(now); at.setDate(now.getDate() + d); at.setHours(h, m, 0, 0);
-        if (at > now) list.push({ id: 900 + d, title: 'وردك اليومي من القرآن', body: 'حان وقت قراءة وردك من الختمة 📖', schedule: { at, allowWhileIdle: true } });
+        if (at > now) list.push({ id: 900 + d, title: { ar: 'وردك اليومي من القرآن', fr: 'Votre lecture du jour', en: 'Your daily Quran portion' }[lang()], body: { ar: 'حان وقت قراءة وردك من الختمة', fr: "C'est l'heure de lire votre wird de la khatma", en: "It's time to read your khatma portion" }[lang()], schedule: { at, allowWhileIdle: true } });
       }
     }
     if (list.length) await LocalNotifications.schedule({ notifications: list });
   } catch (e) { console.warn('schedule', e); }
+}
+
+export const INSTALL_URL = 'https://mbpubcommunication-tech.github.io/mishkat/install.html';
+export function shareMessage() {
+  return {
+    ar: `تطبيق مِشْكَاة: القرآن الكريم بروايتي حفص وورش، مواقيت الصلاة، الأذكار، وشاشة للمسجد على التلفاز. مجاني وبدون إعلانات، صدقة جارية.\n\nللتحميل (أندرويد وآيفون):\n${INSTALL_URL}\nالتلفاز: تطبيق Downloader، الرمز 8138437`,
+    fr: `Mishkat : le Coran (Hafs et Warsh), les horaires de prière, les adhkar et un écran de mosquée pour la TV. Gratuit et sans publicité, sadaqa jariya.\n\nTélécharger (Android et iPhone) :\n${INSTALL_URL}\nTV : application Downloader, code 8138437`,
+    en: `Mishkat: the Quran (Hafs & Warsh), prayer times, adhkar and a mosque screen for TV. Free and ad-free, ongoing charity.\n\nDownload (Android & iPhone):\n${INSTALL_URL}\nTV: Downloader app, code 8138437`,
+  }[lang()];
+}
+// مشاركة تعمل على أندرويد (نافذة المشاركة الأصلية) وعلى الويب
+export async function shareText(text, title = 'Mishkat') {
+  try {
+    if (isNative) { await Share.share({ title, text, dialogTitle: title }); return true; }
+    if (navigator.share) { await navigator.share({ title, text }); return true; }
+  } catch (e) { if (String(e?.message || e).match(/cancel/i)) return false; }
+  try { await navigator.clipboard.writeText(text); const { toast } = await import('./ui.js'); toast(t('تم النسخ')); } catch {}
+  return false;
 }

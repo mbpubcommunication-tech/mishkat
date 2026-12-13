@@ -1,6 +1,7 @@
 import { Coordinates, CalculationParameters, PrayerTimes, Madhab, HighLatitudeRule, Qibla } from 'adhan';
 import { METHODS, PRAYERS } from './data.js';
 import { S } from './store.js';
+import { locale } from './i18n.js';
 
 function params() {
   const m = METHODS[S.method] || METHODS.MWL;
@@ -95,12 +96,12 @@ export function hijri(d = new Date()) {
   const off = +S.hijriOffset || 0;
   const x = new Date(d.getTime() + off * 864e5);
   try {
-    return new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: S.loc?.tz }).format(x).replace('هـ', 'هـ');
+    return new Intl.DateTimeFormat(`${locale()}-u-ca-islamic-umalqura-nu-latn`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: S.loc?.tz }).format(x).replace('هـ', 'هـ');
   } catch { return ''; }
 }
 export function gregorian(d = new Date()) {
-  return new Intl.DateTimeFormat('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: S.loc?.tz }).format(d);
+  return new Intl.DateTimeFormat(`${locale()}-u-nu-latn`, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: S.loc?.tz }).format(d);
 }
 export function weekday(d = new Date()) {
-  return new Intl.DateTimeFormat('ar', { weekday: 'long' }).format(d);
+  return new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(d);
 }

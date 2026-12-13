@@ -3,7 +3,7 @@ import { METHODS, PRAYERS } from '../data.js';
 import { ic } from '../icons.js';
 import { $, $$, header, toast, esc } from '../ui.js';
 import { scheduleAdhan } from '../native.js';
-import { locationSheet } from './home.js';
+import { locationSheet, languageSheet } from './home.js';
 import { bgPicker } from './tv.js';
 
 export function renderSettings(root) {
@@ -11,6 +11,7 @@ export function renderSettings(root) {
   const five = PRAYERS.filter((p) => p.key !== 'sunrise');
   root.innerHTML = `${header('الإعدادات')}
   <div class="settings">
+    <div class="card"><button class="li" id="langS">${ic('text')}<span>اللغة · Langue · Language</span>${ic('fwd', 18)}</button></div>
     <h3 class="sec-t">${ic('pin', 18)} الموقع والحساب</h3>
     <div class="card">
       <button class="li" id="loc">${ic('pin')}<span>${esc(S.loc?.name || 'حدّد موقعك')}${S.loc ? `<small> (${S.loc.lat}, ${S.loc.lng})</small>` : ''}</span>${ic('fwd', 18)}</button>
@@ -45,6 +46,7 @@ export function renderSettings(root) {
     <button class="btn gold block big" id="saveB">${ic('check')} حفظ الإعدادات</button>
     <div class="foot-space"></div>
   </div>`;
+  $('#langS', root).onclick = () => languageSheet();
   $('#loc', root).onclick = () => locationSheet(() => renderSettings(root));
   $('#theme', root).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.theme = b.dataset.t; save(); $$('#theme button', root).forEach((x) => x.classList.toggle('on', x === b)); window.dispatchEvent(new Event('mishkat:theme')); };
   $('#ramT', root).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.ramadanTheme = b.dataset.r; save(); $$('#ramT button', root).forEach((x) => x.classList.toggle('on', x === b)); window.dispatchEvent(new Event('mishkat:theme')); toast(b.dataset.r === 'on' ? 'رمضان كريم 🌙' : 'تم الحفظ'); };

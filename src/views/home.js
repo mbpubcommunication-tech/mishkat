@@ -10,6 +10,7 @@ import { getPosition, scheduleAdhan, vibrate } from '../native.js';
 import { reverseGeocode, ipLocate, searchPlaces, searchOffline, methodFor, deviceTz } from '../geo.js';
 import { khatmaToday } from './khatma.js';
 import { resumeCard } from './quran.js';
+import { LANGS, lang, setLang } from '../i18n.js';
 
 export function renderHome(root) {
   const k = khatmaToday();
@@ -216,4 +217,20 @@ export async function refreshLocation() {
     save(); scheduleAdhan(); toast(`📍 تم تحديث موقعك: ${S.loc.name}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   } catch {}
+}
+
+// اختيار اللغة (عند أول تشغيل، ومن الإعدادات) – يعمل بالريموت على التلفاز
+export function languageSheet(onDone) {
+  const cur = S.lang || ((navigator.language || 'ar').slice(0, 2) === 'fr' ? 'fr' : (navigator.language || '').startsWith('en') ? 'en' : 'ar');
+  const sub = { ar: 'Arabe · Arabic', fr: 'Français · French', en: 'Anglais · English' };
+  const html = `<div class="lang-grid">${LANGS.map(([k, n]) => `<button class="lang-btn ${k === cur ? 'on' : ''}" data-l="${k}" lang="ar"><span>${n}</span><small>${sub[k]}</small></button>`).join('')}</div>`;
+  sheet('<span lang="ar">اللغة · Langue · Language</span>', html, (w, close) => {
+    setTimeout(() => w.querySelector(`[data-l="${cur}"]`)?.focus(), 80);
+    w.querySelector('.lang-grid').onclick = (e) => {
+      const b = e.target.closest('.lang-btn'); if (!b) return;
+      setLang(b.dataset.l); close();
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      setTimeout(() => onDone?.(), 350);
+    };
+  });
 }

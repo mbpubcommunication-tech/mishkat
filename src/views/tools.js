@@ -5,7 +5,9 @@ import { qiblaDir } from '../prayer.js';
 import { ic } from '../icons.js';
 import { logoSVG } from '../logo.js';
 import { $, $$, header, toast, sheet } from '../ui.js';
-import { vibrate } from '../native.js';
+import { vibrate, shareText, shareMessage } from '../native.js';
+import { languageSheet } from './home.js';
+import { LANGS, lang } from '../i18n.js';
 import { locationSheet } from './home.js';
 
 export function renderQibla(root) {
@@ -93,12 +95,14 @@ export function renderMore(root) {
     <a class="li" href="#/tv">${ic('tv')}<span>شاشة المسجد (التلفاز)</span>${ic('fwd', 18)}</a>
     <button class="li" id="locB">${ic('pin')}<span>الموقع: ${S.loc?.name || 'غير محدد'}</span>${ic('fwd', 18)}</button>
     <a class="li" href="#/settings">${ic('settings')}<span>الإعدادات</span>${ic('fwd', 18)}</a>
+    <button class="li" id="langB">${ic('text')}<span>اللغة · Langue · Language</span><small>${LANGS.find((x) => x[0] === lang())[1]}</small>${ic('fwd', 18)}</button>
     <button class="li" id="shareB">${ic('share')}<span>شارك التطبيق</span>${ic('fwd', 18)}</button>
     <button class="li" id="updB">${ic('reset')}<span>البحث عن تحديث</span>${ic('fwd', 18)}</button>
     <button class="li" id="aboutB">${ic('info')}<span>عن التطبيق</span>${ic('fwd', 18)}</button>
   </div><div class="foot-space"></div>`;
   $('#locB', root).onclick = () => locationSheet();
-  $('#shareB', root).onclick = async () => { try { await navigator.share({ title: 'مشكاة', text: 'تطبيق مشكاة: مصحف بروايتي حفص وورش، مواقيت الصلاة، أذكار، وشاشة للمسجد', url: location.origin + location.pathname }); } catch {} };
+  $('#shareB', root).onclick = () => shareText(shareMessage(), 'Mishkat');
+  $('#langB', root).onclick = () => languageSheet();
   $('#updB', root).onclick = () => checkUpdate(true);
   $('#aboutB', root).onclick = () => sheet('عن مِشْكَاة', `<p>﴿ ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ مَثَلُ نُورِهِۦ كَمِشۡكَوٰةٖ فِيهَا مِصۡبَاحٌۖ ﴾</p>
     <p class="muted">نص المصحف وخطوطه (حفص وورش) من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات الصوتية من موقع mp3quran.net. حساب المواقيت بمكتبة Adhan. قاعدة المدن من GeoNames (CC BY 4.0) والخرائط من OpenStreetMap.</p>
