@@ -19,6 +19,7 @@ jobs:
       - run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties && echo $ANDROID_HOME
       - run: npm ci
       - run: npm run build
+        env: { VITE_APP_VERSION: '1.0.${{ github.run_number }}' }
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug --no-daemon
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Mishkat.apk

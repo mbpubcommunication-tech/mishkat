@@ -1,3 +1,4 @@
+import { APP_VERSION, checkUpdate } from '../update.js';
 import { S, save } from '../store.js';
 import { TASBIH_PHRASES } from '../data.js';
 import { qiblaDir } from '../prayer.js';
@@ -84,7 +85,7 @@ export function renderTasbih(root) {
 
 export function renderMore(root) {
   root.innerHTML = `${header('المزيد', { back: false })}
-  <div class="more-brand">${logoSVG({ id: 'ml' })}<b>مِشْكَاة</b><small>الإصدار 1.0 · إنشاء شريف بوزيد</small><p class="sadaqa">صدقة جارية على روح والدي<br><span>اللهم اغفر له وارحمه</span></p></div>
+  <div class="more-brand">${logoSVG({ id: 'ml' })}<b>مِشْكَاة</b><small>الإصدار ${APP_VERSION} · إنشاء شريف بوزيد</small><p class="sadaqa">صدقة جارية على روح والدي<br><span>اللهم اغفر له وارحمه</span></p></div>
   <div class="list">
     <a class="li" href="#/mosques">${ic('mosque')}<span>المساجد القريبة ومسجدي</span>${ic('fwd', 18)}</a>
     <a class="li" href="#/qibla">${ic('qibla')}<span>اتجاه القبلة</span>${ic('fwd', 18)}</a>
@@ -93,10 +94,12 @@ export function renderMore(root) {
     <button class="li" id="locB">${ic('pin')}<span>الموقع: ${S.loc?.name || 'غير محدد'}</span>${ic('fwd', 18)}</button>
     <a class="li" href="#/settings">${ic('settings')}<span>الإعدادات</span>${ic('fwd', 18)}</a>
     <button class="li" id="shareB">${ic('share')}<span>شارك التطبيق</span>${ic('fwd', 18)}</button>
+    <button class="li" id="updB">${ic('reset')}<span>البحث عن تحديث</span>${ic('fwd', 18)}</button>
     <button class="li" id="aboutB">${ic('info')}<span>عن التطبيق</span>${ic('fwd', 18)}</button>
   </div><div class="foot-space"></div>`;
   $('#locB', root).onclick = () => locationSheet();
   $('#shareB', root).onclick = async () => { try { await navigator.share({ title: 'مشكاة', text: 'تطبيق مشكاة: مصحف بروايتي حفص وورش، مواقيت الصلاة، أذكار، وشاشة للمسجد', url: location.origin + location.pathname }); } catch {} };
+  $('#updB', root).onclick = () => checkUpdate(true);
   $('#aboutB', root).onclick = () => sheet('عن مِشْكَاة', `<p>﴿ ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ مَثَلُ نُورِهِۦ كَمِشۡكَوٰةٖ فِيهَا مِصۡبَاحٌۖ ﴾</p>
     <p class="muted">نص المصحف وخطوطه (حفص وورش) من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات الصوتية من موقع mp3quran.net. حساب المواقيت بمكتبة Adhan. قاعدة المدن من GeoNames (CC BY 4.0) والخرائط من OpenStreetMap.</p>
     <p class="center"><b>إنشاء: شريف بوزيد</b></p><p class="center gold-t">صدقة جارية على روح والدي – اللهم اغفر له وارحمه، واجعل قبره روضة من رياض الجنة.</p><p class="muted center">لا إعلانات ولا تتبّع.</p>`);

@@ -23,6 +23,7 @@ import { renderQibla, renderTasbih, renderMore } from './views/tools.js';
 import { renderSettings } from './views/settings.js';
 import { renderTV } from './views/tv.js';
 import { renderMosques } from './views/mosques.js';
+import { checkUpdate } from './update.js';
 
 const app = $('#app');
 let cleanup = null;
@@ -87,6 +88,7 @@ async function boot() {
   if (!S.onboarded || !S.loc) onboarding();
   scheduleAdhan();
   refreshLocation();
+  setTimeout(() => checkUpdate(), 4000);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor?.isNativePlatform?.()) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
