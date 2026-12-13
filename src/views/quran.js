@@ -17,6 +17,7 @@ const clean = (n) => n.replace(/[ً-ْٰ]/g, '').trim();
 export async function renderQuranIndex(root) {
   let tab = 'suras';
   root.innerHTML = `${header('المصحف الشريف', { back: false })}
+    ${resumeCard()}
     <div class="seg" id="rw">${Object.entries(RIWAYAT).map(([k, v]) => `<button data-r="${k}" class="${S.riwaya === k ? 'on' : ''}">${v}</button>`).join('')}</div>
     <div class="tabs" id="tabs"><button data-t="suras" class="on">السور</button><button data-t="juz">الأجزاء</button><button data-t="marks">العلامات</button></div>
     <div class="search" id="sbox">${ic('search', 18)}<input id="sq" placeholder="ابحث عن سورة…"></div>
@@ -85,7 +86,8 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
         html += `<div class="sura-head"><span>سورة ${q.suras[s - 1][0]}</span></div>`;
         if (s !== 9 && !(riwaya === 'hafs' && s === 1)) html += `<div class="basmala">${BASMALA[riwaya]}</div>`;
       }
-      html += `<span class="aya" data-s="${s}" data-n="${n}">${t} </span>`;
+      const mk = S.mark && S.mark.riwaya === riwaya && S.mark.s === s && S.mark.n === n;
+      html += `<span class="aya${mk ? ' marked' : ''}" data-s="${s}" data-n="${n}">${mk ? '<i class="ribbon" aria-label="موضع التوقف"></i>' : ''}${t} </span>`;
     }
     pt.className = `pg-text q-${riwaya} ${page <= 2 ? 'opening' : ''}`;
     pt.innerHTML = html;
@@ -101,6 +103,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     fit();
     if (anim) { const pg = $('#pg', root); pg.classList.remove('flip-l', 'flip-r'); void pg.offsetWidth; pg.classList.add(anim); }
     S.lastRead = { riwaya, page }; save();
+    const mEl = pt.querySelector('.aya.marked'); if (mEl && !anim) { mEl.classList.add('flash'); setTimeout(() => mEl.classList.remove('flash'), 2600); }
     history.replaceState(null, '', `#/read/${riwaya}/${page}`);
     const k = khatmaToday();
     if (k && S.khatma.riwaya === riwaya && page === k.to && !k.done) {
@@ -129,6 +132,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     page = p; render(dir); vibrate();
   };
   render();
+  if (!S.tipMark) { S.tipMark = 1; save(); setTimeout(() => toast('💡 اضغط على أي آية ثم «توقفت هنا» لحفظ موضعك'), 1200); }
 
   // اللمس: السحب يميناً = الصفحة التالية (اتجاه المصحف)
   let sx = 0, sy = 0, st = 0;
@@ -202,15 +206,33 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     const s = +a.dataset.s, n = +a.dataset.n;
     const txt = a.textContent.replace(/[٠-٩ ]+\s*$/, '').trim();
     sheet(`سورة ${q.suras[s - 1][0]} – الآية ${n}`, `<div class="aya-prev q-${riwaya}">${esc(a.textContent)}</div>
-      <div class="row-btns"><button class="btn" id="cp">نسخ</button><button class="btn" id="sh">${ic('share', 18)} مشاركة</button><button class="btn gold" id="ls">${ic('play', 18)} استماع للسورة</button></div>`, (w, close) => {
+      <button class="btn gold block" id="mk">${ic('bookmark', 18)} ${S.mark && S.mark.riwaya === riwaya && S.mark.s === s && S.mark.n === n ? 'هذا هو موضع توقفك ✓' : 'توقفت هنا – احفظ هذه الآية'}</button>
+      <div class="row-btns"><button class="btn" id="cp">نسخ</button><button class="btn" id="sh">${ic('share', 18)} مشاركة</button><button class="btn" id="ls">${ic('play', 18)} استماع للسورة</button></div>`, (w, close) => {
       const full = `﴿${txt}﴾ [${clean(q.suras[s - 1][0])}: ${n}]`;
       $('#cp', w).onclick = async () => { try { await navigator.clipboard.writeText(full); toast('تم النسخ'); } catch { toast('تعذّر النسخ'); } close(); };
       $('#sh', w).onclick = async () => { try { await navigator.share({ text: full }); } catch { try { await navigator.clipboard.writeText(full); toast('تم النسخ'); } catch {} } close(); };
       $('#ls', w).onclick = () => { startAudio(s); close(); };
+      $('#mk', w).onclick = () => {
+        S.mark = { riwaya, page, s, n, sura: q.suras[s - 1][0], t: Date.now() }; save(); vibrate(); close();
+        toast(`🔖 حُفظ موضعك: سورة ${clean(q.suras[s - 1][0])}، الآية ${n}`); render();
+      };
       const obs = new MutationObserver(() => { if (!document.body.contains(w)) { a.classList.remove('sel'); obs.disconnect(); } });
       obs.observe(document.body, { childList: true });
     });
   }
 
   return () => { document.removeEventListener('keydown', onKey); ro.disconnect(); };
+}
+
+export function resumeCard() {
+  const m = S.mark, l = S.lastRead;
+  if (!m && !l) return '';
+  const rw = (r) => (r === 'warsh' ? 'ورش' : 'حفص');
+  if (m) {
+    const extra = l && (l.riwaya !== m.riwaya || l.page !== m.page) ? `<a class="rc-sub" href="#/read/${l.riwaya}/${l.page}">أو آخر صفحة فتحتها: ${l.page} (${rw(l.riwaya)})</a>` : '';
+    return `<section class="card resume"><a href="#/read/${m.riwaya}/${m.page}" class="rc-main"><span class="rc-ic">${ic('bookmark', 24)}</span>
+      <div><small>تابع من حيث توقفت</small><b>سورة ${m.sura}</b><span>الآية ${m.n} · صفحة ${m.page} · ${rw(m.riwaya)}</span></div><span class="go">${ic('fwd')}</span></a>${extra}</section>`;
+  }
+  return `<section class="card resume"><a href="#/read/${l.riwaya}/${l.page}" class="rc-main"><span class="rc-ic">${ic('book', 24)}</span>
+    <div><small>متابعة القراءة</small><b>صفحة ${l.page}</b><span>${rw(l.riwaya)} · اضغط على آية لتحفظ موضعك بدقة</span></div><span class="go">${ic('fwd')}</span></a></section>`;
 }

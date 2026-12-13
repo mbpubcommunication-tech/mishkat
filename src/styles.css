@@ -425,3 +425,16 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .mm-times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
 .mm-times > div { background: var(--surface-2); border-radius: 12px; padding: 8px 2px; } .mm-times span { display: block; font-size: 13px; color: var(--muted); } .mm-times b { display: block; font-size: 16px; } .mm-times small { display: block; font-size: 10.5px; color: var(--gold-d); }
 .sm-t { font-size: 12px; margin: 8px 0 0; }
+
+/* ——— موضع التوقف ——— */
+.aya.marked { background: color-mix(in srgb, #d4af5a 28%, transparent); border-radius: 6px; box-shadow: 0 0 0 2px color-mix(in srgb, #d4af5a 55%, transparent); position: relative; }
+.aya .ribbon { display: inline-block; width: .55em; height: .9em; margin-inline-end: .15em; vertical-align: .1em; background: #c0392b; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.aya.flash { animation: markFlash .8s ease-in-out 3; }
+@keyframes markFlash { 50% { background: color-mix(in srgb, #d4af5a 65%, transparent); } }
+.resume { padding: 0; overflow: hidden; border-color: rgba(212, 175, 90, .55); }
+.rc-main { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(120deg, #fff8e3, #f5e3b0); }
+[data-theme='dark'] .rc-main { background: linear-gradient(120deg, #173c2f, #2a3a1e); }
+.rc-main > div { flex: 1; } .rc-main small { color: var(--gold-d); font-weight: 700; font-size: 13px; } .rc-main b { display: block; font-family: var(--f-ath); font-size: 22px; line-height: 1.4; } .rc-main span:not(.rc-ic):not(.go) { font-size: 13px; color: var(--muted); }
+.rc-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #c0392b; color: #fff; flex: none; }
+.rc-main .go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--em-700); color: #fff; }
+.rc-sub { display: block; padding: 9px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }

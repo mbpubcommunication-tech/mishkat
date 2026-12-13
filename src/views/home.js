@@ -9,6 +9,7 @@ import { $, $$, go, sheet, toast, esc } from '../ui.js';
 import { getPosition, scheduleAdhan, vibrate } from '../native.js';
 import { reverseGeocode, ipLocate, searchPlaces, searchOffline, methodFor, deviceTz } from '../geo.js';
 import { khatmaToday } from './khatma.js';
+import { resumeCard } from './quran.js';
 
 export function renderHome(root) {
   const k = khatmaToday();
@@ -55,8 +56,7 @@ export function renderHome(root) {
   ${k ? `<a class="card wird" href="#/read/${S.khatma.riwaya}/${k.from}">
     <div><small>وردك اليوم</small><b>من صفحة ${k.from} إلى ${k.to}</b><div class="bar"><i style="width:${k.progress}%"></i></div><small>${k.progress}% من الختمة</small></div>
     <span class="go">${ic('fwd')}</span></a>` : ''}
-  ${S.lastRead ? `<a class="card wird alt" href="#/read/${S.lastRead.riwaya}/${S.lastRead.page}">
-    <div><small>متابعة القراءة</small><b>صفحة ${S.lastRead.page} – ${S.lastRead.riwaya === 'warsh' ? 'ورش' : 'حفص'}</b></div><span class="go">${ic('fwd')}</span></a>` : ''}
+  ${resumeCard()}
   <div class="foot-space"></div>`;
 
   $('#locBtn', root).onclick = () => locationSheet();
