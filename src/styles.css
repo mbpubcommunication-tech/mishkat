@@ -447,3 +447,11 @@ body[data-view='tv'] .view { padding: 0; max-width: none; }
 .lang-btn.on { border-color: var(--gold); background: rgba(212,175,90,.15); }
 .lang-btn small { font-size: 14px; color: var(--muted); font-weight: 400; }
 .is-tv .lang-btn:focus { outline: 4px solid var(--gold); }
+
+/* ——— الريموت: إطار تركيز واضح ——— */
+.remote :focus { outline: 4px solid var(--gold) !important; outline-offset: 3px; border-radius: 14px; }
+.remote .tile:focus, .remote .ath-card:focus, .remote .srow:focus, .remote .li:focus, .remote .dhikr:focus, .remote .lang-btn:focus, .remote .city:focus, .remote .mrow .btn:focus, .remote .day:focus, .remote .rc-main:focus { transform: scale(1.04); box-shadow: 0 10px 30px rgba(212, 175, 90, .45); transition: transform .12s; position: relative; z-index: 2; }
+.remote .tab:focus { background: rgba(212, 175, 90, .25); }
+.remote .reader :focus { outline-color: #c9a54c !important; }
+.remote .tv-exit:focus { opacity: 1 !important; background: var(--gold) !important; color: #2b1d02 !important; }
+.remote .tv-exit:focus span { display: inline !important; }

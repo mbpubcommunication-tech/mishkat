@@ -23,10 +23,6 @@ export async function initNative() {
   if (!isNative) return;
   try { await SplashScreen.hide({ fadeOutDuration: 0 }); } catch {}
   try { await StatusBar.setOverlaysWebView({ overlay: true }); await StatusBar.setStyle({ style: Style.Dark }); } catch {}
-  App.addListener('backButton', () => {
-    if (location.hash && location.hash !== '#/' && location.hash !== '#/home') history.back();
-    else App.exitApp();
-  });
   App.addListener('resume', () => scheduleAdhan());
 }
 

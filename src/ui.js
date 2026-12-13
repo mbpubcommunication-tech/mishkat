@@ -18,10 +18,9 @@ export function sheet(title, html, onMount) {
   wrap.innerHTML = `<div class="sheet" role="dialog"><div class="sheet-grip"></div><div class="sheet-head"><h3>${title}</h3><button class="icon-btn" data-close>${ic('x')}</button></div><div class="sheet-body">${html}</div></div>`;
   document.body.appendChild(wrap);
   requestAnimationFrame(() => wrap.classList.add('open'));
-  const close = () => { wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 300); };
+  const close = () => { wrap.classList.remove('open'); wrap.querySelector('.sheet')?.blur?.(); setTimeout(() => wrap.remove(), 250); };
   wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('[data-close]')) close(); });
   onMount?.(wrap, close);
-  setTimeout(() => wrap.querySelector('button, input, select, [tabindex]')?.focus(), 50);
   return close;
 }
 

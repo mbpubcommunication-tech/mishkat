@@ -4,6 +4,7 @@ import { RECITERS } from '../data.js';
 import { ic } from '../icons.js';
 import { $, $$, go, header, sheet, toast, esc } from '../ui.js';
 import { vibrate, shareText } from '../native.js';
+import { setKeyHandler, focusEl } from '../remote.js';
 import { khatmaToday, markTodayDone } from './khatma.js';
 
 const BASMALA = {
@@ -148,14 +149,16 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     if (a) { ayaMenu(a); return; }
     if (!('ontouchstart' in window)) rd.classList.toggle('chrome');
   });
-  const onKey = (e) => {
-    if ($('.sheet-wrap')) return;
-    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { goPage(page + 1); e.preventDefault(); }
-    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { goPage(page - 1); e.preventDefault(); }
-    else if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') { rd.classList.toggle('chrome'); if (rd.classList.contains('chrome')) $('#playB', root).focus(); }
-    else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack') history.back();
-  };
-  document.addEventListener('keydown', onKey);
+  // الريموت: يسار/يمين = تقليب الصفحات، OK أو أعلى/أسفل = إظهار الأدوات، رجوع = إخفاء الأدوات ثم الخروج
+  setKeyHandler((e) => {
+    if (rd.classList.contains('chrome')) return false;
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { goPage(page + 1); return true; }
+    if (e.key === 'ArrowRight' || e.key === 'PageUp') { goPage(page - 1); return true; }
+    if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') { rd.classList.add('chrome'); setTimeout(() => focusEl($('#playB', root)), 50); return true; }
+    return false;
+  });
+  const onBack = (ev) => { if (rd.classList.contains('chrome')) { ev.preventDefault(); rd.classList.remove('chrome'); document.activeElement?.blur?.(); } };
+  window.addEventListener('mishkat:back', onBack);
 
   $('#nextB', root).onclick = () => goPage(page + 1);
   $('#prevB', root).onclick = () => goPage(page - 1);
@@ -221,7 +224,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     });
   }
 
-  return () => { document.removeEventListener('keydown', onKey); ro.disconnect(); };
+  return () => { window.removeEventListener('mishkat:back', onBack); ro.disconnect(); };
 }
 
 export function resumeCard() {

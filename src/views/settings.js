@@ -18,13 +18,13 @@ export function renderSettings(root) {
       <label class="field"><span>طريقة الحساب</span><select id="method">${Object.entries(METHODS).map(([k, v]) => `<option value="${k}" ${S.method === k ? 'selected' : ''}>${v.ar}</option>`).join('')}</select></label>
       <label class="field"><span>صلاة العصر</span><select id="asr"><option value="shafi">الجمهور (المالكي، الشافعي، الحنبلي)</option><option value="hanafi" ${S.asr === 'hanafi' ? 'selected' : ''}>الحنفي</option></select></label>
       <label class="field"><span>تصحيح التاريخ الهجري (أيام)</span><input type="number" id="hoff" value="${S.hijriOffset}" min="-2" max="2"></label>
-      <label class="switch"><span>نظام 12 ساعة</span><input type="checkbox" id="c12" ${S.clock12 ? 'checked' : ''}><i></i></label>
+      <label class="switch" tabindex="0"><span>نظام 12 ساعة</span><input type="checkbox" id="c12" ${S.clock12 ? 'checked' : ''}><i></i></label>
     </div>
     <h3 class="sec-t">تعديل المواقيت يدوياً (بالدقائق)</h3>
     <div class="card adj">${PRAYERS.map((p) => `<label class="mini"><span>${p.ar}</span><input type="number" data-adj="${p.key}" value="${S.adjust[p.key] || 0}"></label>`).join('')}</div>
 
     <h3 class="sec-t">${ic('bell', 18)} تنبيهات الأذان</h3>
-    <div class="card">${PRAYERS.map((p) => `<label class="switch"><span>${p.ar}</span><input type="checkbox" data-n="${p.key}" ${S.notify[p.key] ? 'checked' : ''}><i></i></label>`).join('')}</div>
+    <div class="card">${PRAYERS.map((p) => `<label class="switch" tabindex="0"><span>${p.ar}</span><input type="checkbox" data-n="${p.key}" ${S.notify[p.key] ? 'checked' : ''}><i></i></label>`).join('')}</div>
 
     <h3 class="sec-t">🌙 ثيم رمضان</h3>
     <div class="card"><p class="muted" style="margin:8px 0">يتغيّر شكل التطبيق والتلفاز تلقائياً عند دخول شهر رمضان</p><div class="seg" id="ramT">${[['auto', 'تلقائي'], ['on', 'مفعّل دائماً'], ['off', 'متوقف']].map(([k, v]) => `<button data-r="${k}" class="${(S.ramadanTheme || 'auto') === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
@@ -40,8 +40,8 @@ export function renderSettings(root) {
       <label class="field"><span>وقت صلاة الجمعة</span><input type="time" id="jumua" value="${m.jumua}"></label>
       <label class="field"><span>مدة إطفاء الشاشة أثناء الصلاة (دقائق)</span><input type="number" id="blk" value="${m.blackout}" min="0" max="30"></label>
       <label class="field"><span>إعلانات المسجد (سطر لكل إعلان)</span><textarea id="ann" rows="3">${esc(m.announcements.join('\n'))}</textarea></label>
-      <label class="switch"><span>تنبيه صوتي عند الأذان والإقامة</span><input type="checkbox" id="snd" ${m.adhanSound ? 'checked' : ''}><i></i></label>
-      <label class="switch"><span>فتح شاشة المسجد عند تشغيل التطبيق</span><input type="checkbox" id="tvs" ${m.tvOnStart ? 'checked' : ''}><i></i></label>
+      <label class="switch" tabindex="0"><span>تنبيه صوتي عند الأذان والإقامة</span><input type="checkbox" id="snd" ${m.adhanSound ? 'checked' : ''}><i></i></label>
+      <label class="switch" tabindex="0"><span>فتح شاشة المسجد عند تشغيل التطبيق</span><input type="checkbox" id="tvs" ${m.tvOnStart ? 'checked' : ''}><i></i></label>
     </div>
     <button class="btn gold block big" id="saveB">${ic('check')} حفظ الإعدادات</button>
     <div class="foot-space"></div>

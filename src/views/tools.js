@@ -59,7 +59,7 @@ export function renderTasbih(root) {
   <div class="tasbih">
     <div class="chips scroll" id="tp">${TASBIH_PHRASES.map((p, i) => `<button class="chip ${T.phrase === i ? 'on' : ''}" data-i="${i}">${p}</button>`).join('')}</div>
     <div class="t-phrase" id="tph">${TASBIH_PHRASES[T.phrase]}</div>
-    <button class="t-btn" id="tb" aria-label="سبّح">
+    <button class="t-btn" id="tb" aria-label="سبّح" data-autofocus>
       <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" class="ring-bg"/><circle cx="100" cy="100" r="92" class="ring-fg" id="tring" pathLength="100"/></svg>
       <span class="t-count" id="tc">${T.count}</span><small id="tt">من ${T.target}</small>
     </button>
@@ -80,9 +80,7 @@ export function renderTasbih(root) {
   $('#tp', root).onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; T.phrase = +b.dataset.i; T.count = 0; save(); $$('#tp .chip', root).forEach((x) => x.classList.toggle('on', x === b)); $('#tph', root).textContent = TASBIH_PHRASES[T.phrase]; upd(); };
   $('#tg', root).onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; T.target = +b.dataset.n; T.count = 0; save(); $$('#tg .chip', root).forEach((x) => x.classList.toggle('on', x === b)); upd(); };
   $('#tr', root).onclick = () => { T.count = 0; save(); upd(); };
-  const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement?.closest?.('.chips')) return; e.preventDefault(); $('#tb', root).click(); } };
-  document.addEventListener('keydown', onKey);
-  return () => document.removeEventListener('keydown', onKey);
+
 }
 
 export function renderMore(root) {

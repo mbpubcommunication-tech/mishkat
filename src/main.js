@@ -10,7 +10,8 @@ import './styles.css';
 import { S, save } from './store.js';
 import { isRamadan } from './prayer.js';
 import { refreshLocation } from './views/home.js';
-import { $, go, spatialNav } from './ui.js';
+import { $, go } from './ui.js';
+import { initRemote, setKeyHandler, autoFocus } from './remote.js';
 import { ic } from './icons.js';
 import { playSplash } from './splash.js';
 import { initNative, isTV, scheduleAdhan, keepAwake } from './native.js';
@@ -49,6 +50,7 @@ function tabbar(active) {
 
 async function route() {
   if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
+  setKeyHandler(null);
   const h = location.hash || '#/home';
   const parts = h.replace(/^#\//, '').split('/');
   const view = parts[0] || 'home';
@@ -72,16 +74,17 @@ async function route() {
     default: cleanup = renderHome(root);
   }
   root.scrollTop = 0; window.scrollTo(0, 0);
+  setTimeout(() => autoFocus(), 200);
 }
 
 async function boot() {
   applyTheme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
   startI18n();
-  spatialNav();
+  initRemote();
   initNative();
   const tv = isTV();
-  if (tv) document.documentElement.classList.add('is-tv');
+  if (tv) document.documentElement.classList.add('is-tv', 'remote');
   if (tv && !S.onboarded) { S.mosque.tvOnStart = true; save(); }
   if ((S.mosque.tvOnStart) && !location.hash) location.replace('#/tv');
   window.addEventListener('hashchange', route);

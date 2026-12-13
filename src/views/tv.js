@@ -7,6 +7,7 @@ import { patternSVG } from '../splash.js';
 import { ic } from '../icons.js';
 import { $, $$, go, esc, sheet, toast } from '../ui.js';
 import { save } from '../store.js';
+import { setKeyHandler, focusEl } from '../remote.js';
 import { onboarding } from './home.js';
 
 let actx = null;
@@ -140,18 +141,18 @@ export function renderTV(root) {
   const exit = () => go('#/home');
   $('#tvExit', root).onclick = exit;
   $('#tvBgBtn', root).onclick = () => bgPicker(() => applyTvBg(root));
-  const onKey = (e) => {
-    if (document.querySelector('.sheet-wrap')) return;
+  setKeyHandler((e) => {
     const a = document.activeElement, b1 = $('#tvBgBtn', root), b2 = $('#tvExit', root);
-    if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack') { e.preventDefault(); exit(); return; }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { (a === b1 ? b2 : b1).focus(); e.preventDefault(); return; }
-    if ((e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') && a !== b1 && a !== b2) { b1.focus(); e.preventDefault(); }
-  };
-  document.addEventListener('keydown', onKey);
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { focusEl(a === b1 ? b2 : b1); return true; }
+    if (['ArrowUp', 'ArrowDown'].includes(e.key)) { if (a !== b1 && a !== b2) focusEl(b1); return true; }
+    if (e.key === 'Enter' && a !== b1 && a !== b2) { focusEl(b1); return true; }
+    return false;
+  });
+
   // ملء الشاشة على المتصفح
   const fs = () => { document.documentElement.requestFullscreen?.().catch(() => {}); };
   root.addEventListener('dblclick', fs);
-  return () => { clearInterval(iv); clearInterval(msgIv); document.removeEventListener('keydown', onKey); const O = $('#tvO', root); O?._iv && clearInterval(O._iv); };
+  return () => { clearInterval(iv); clearInterval(msgIv); const O = $('#tvO', root); O?._iv && clearInterval(O._iv); };
 }
 
 export const BGS = [

@@ -28,7 +28,7 @@ export async function renderAthkar(root, id) {
   root.innerHTML = `${header(cat.ar, { actions: `<button class="icon-btn" id="rs" aria-label="إعادة">${ic('reset')}</button>` })}
     <div class="ath-progress"><div class="bar"><i id="apb"></i></div><small id="apt"></small></div>
     <div class="ath-list">${cat.items.map((it, i) => `
-      <article class="dhikr ${prog.c[i] === 0 ? 'done' : ''}" data-i="${i}">
+      <article class="dhikr ${prog.c[i] === 0 ? 'done' : ''}" data-i="${i}" tabindex="0">
         ${titleOf(it) ? `<h4>${titleOf(it)}</h4>` : ''}
         <p class="${it.q ? 'q-hafs qtext' : ''}">${textOf(it)}</p>
         ${it.src ? `<small class="src">${it.src}</small>` : ''}
