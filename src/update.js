@@ -22,7 +22,7 @@ export async function checkUpdate(manual = false) {
     const d = await r.json();
     S.updChecked = now; save();
     const latest = d.tag_name;
-    if (!newer(latest, APP_VERSION)) { if (manual) toast(`لديك آخر إصدار (${APP_VERSION}) ✓`); return; }
+    if (!newer(latest, APP_VERSION)) { if (manual) toast(`لديك آخر إصدار (${APP_VERSION})`); return; }
     if (!manual && S.updSkip === latest) return;
     showUpdate(latest);
   } catch { if (manual) toast('تعذّر التحقق – تحقق من الإنترنت'); }
@@ -30,7 +30,7 @@ export async function checkUpdate(manual = false) {
 
 function showUpdate(latest) {
   const tv = isTV();
-  sheet('تحديث جديد متوفر 🎉', `<div class="upd">
+  sheet('تحديث جديد متوفر', `<div class="upd">
     <p>الإصدار <b>${latest.replace(/^v/, '')}</b> من مشكاة جاهز (لديك ${APP_VERSION}).</p>
     <p class="muted">التحديث مجاني، ويحافظ على إعداداتك وعلاماتك وختمتك.</p>
     <button class="btn gold block big" id="updGo">${ic('check')} تحميل التحديث وتثبيته</button>

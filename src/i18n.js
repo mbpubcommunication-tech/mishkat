@@ -248,7 +248,7 @@ const RAW = `
 من قرأهما في ليلة كفتاه – متفق عليه|Celui qui les lit la nuit, elles lui suffisent – al-Bukhari et Muslim|Whoever recites them at night, they suffice him – al-Bukhari & Muslim
 كلمتان خفيفتان على اللسان، ثقيلتان في الميزان – متفق عليه|Deux paroles légères sur la langue, lourdes dans la balance – al-Bukhari et Muslim|Two phrases light on the tongue, heavy on the scale – al-Bukhari & Muslim
 مرة|fois|times
-تحديث جديد متوفر 🎉|Nouvelle mise à jour 🎉|Update available 🎉
+تحديث جديد متوفر|Nouvelle mise à jour disponible|Update available
 التحديث مجاني، ويحافظ على إعداداتك وعلاماتك وختمتك.|La mise à jour est gratuite et garde vos réglages, marque-pages et khatma.|The update is free and keeps your settings, bookmarks and khatma.
 تحميل التحديث وتثبيته|Télécharger et installer|Download and install
 على التلفاز: إن لم يبدأ التحميل، افتح تطبيق Downloader واكتب رمز مشكاة.|Sur la TV : si le téléchargement ne démarre pas, ouvrez Downloader et tapez le code Mishkat.|On TV: if the download doesn't start, open Downloader and enter the Mishkat code.
@@ -342,9 +342,9 @@ const RULES = [
   [/^✓ (.+) أصبح مسجدك$/, (m) => pick(`✓ ${m[1]} est votre mosquée`, `✓ ${m[1]} is now your mosque`)],
   [/^📍 تم تحديث موقعك: (.+)$/, (m) => pick(`📍 Position mise à jour : ${m[1]}`, `📍 Location updated: ${m[1]}`)],
   [/^🔖 حُفظ موضعك: سورة (.+)، الآية (\d+)$/, (m) => pick(`🔖 Position enregistrée : sourate ${m[1]}, verset ${m[2]}`, `🔖 Place saved: surah ${m[1]}, verse ${m[2]}`)],
-  [/^لديك آخر إصدار \((.+)\) ✓$/, (m) => pick(`Vous avez la dernière version (${m[1]}) ✓`, `You have the latest version (${m[1]}) ✓`)],
-  [/^الإصدار $/, () => 'Version '],
-  [/^ من مشكاة جاهز \(لديك (.+)\)\.$/, (m) => pick(` de Mishkat est disponible (vous avez ${m[1]}).`, ` of Mishkat is available (you have ${m[1]}).`)],
+  [/^لديك آخر إصدار \((.+)\)$/, (m) => pick(`Vous avez la dernière version (${m[1]})`, `You have the latest version (${m[1]})`)],
+  [/^الإصدار$/, () => 'Version'],
+  [/^من مشكاة جاهز \(لديك (.+)\)\.$/, (m) => pick(`de Mishkat est disponible (vous avez ${m[1]}).`, `of Mishkat is available (you have ${m[1]}).`)],
   [/^وصلت إلى نهاية وردك اليوم \(صفحة (\d+)\)\.$/, (m) => pick(`Vous avez terminé le wird du jour (page ${m[1]}).`, `You finished today's portion (page ${m[1]}).`)],
   [/^اختر القارئ \(رواية (.+)\)$/, (m) => pick(`Choisissez le récitateur (${tr(m[1])})`, `Choose a reciter (${tr(m[1])})`)],
   [/^رواية (.+)$/, (m) => tr(m[1])],
