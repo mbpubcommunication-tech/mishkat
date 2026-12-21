@@ -2,9 +2,9 @@
   "appId": "com.mishkat.app",
   "appName": "مشكاة",
   "webDir": "dist",
-  "android": { "backgroundColor": "#06291f" },
+  "android": { "backgroundColor": "#301349" },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#06291f", "showSpinner": false },
+    "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#301349", "showSpinner": false },
     "LocalNotifications": { "smallIcon": "ic_stat_icon", "iconColor": "#d4af5a" }
   }
 }

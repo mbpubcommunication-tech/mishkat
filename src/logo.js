@@ -19,7 +19,7 @@ export function logoSVG({ id = 'lg', bg = true, cls = '' } = {}) {
   return `<svg class="logo ${cls}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="مشكاة">
   <defs>
     <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f5a43"/><stop offset="1" stop-color="#062a20"/>
+      <stop offset="0" stop-color="#481f6b"/><stop offset="1" stop-color="#31134a"/>
     </linearGradient>
     <linearGradient id="${id}-gold" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#d4af5a"/><stop offset="1" stop-color="#a77d2c"/>
