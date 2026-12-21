@@ -36,7 +36,7 @@ export function renderKhatma(root) {
     <svg viewBox="0 0 130 130" class="k-ring"><circle cx="65" cy="65" r="54" class="ring-bg"/><circle cx="65" cy="65" r="54" class="ring-fg" style="stroke-dasharray:${(t.progress / 100) * ring} ${ring}"/></svg>
     <div class="k-in"><b>${t.progress}%</b><small>${k.done.length} من ${k.days} يوماً</small></div>
   </section>
-  ${t.finished ? `<section class="card center"><h2 class="gold-t">ختمت القرآن الكريم 🎉</h2><p>اللهم ارحمني بالقرآن، واجعله لي إماماً ونوراً وهدى ورحمة.</p><button class="btn gold block" id="newK">ابدأ ختمة جديدة</button></section>` : `
+  ${t.finished ? `<section class="card center"><h2 class="gold-t">ختمت القرآن الكريم</h2><p>اللهم ارحمني بالقرآن، واجعله لي إماماً ونوراً وهدى ورحمة.</p><button class="btn gold block" id="newK">ابدأ ختمة جديدة</button></section>` : `
   <section class="card today">
     <small>ورد اليوم ${t.dayNo}</small>
     <b>من صفحة ${t.from} إلى صفحة ${t.to}</b>

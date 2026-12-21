@@ -102,7 +102,7 @@ export function renderMosques(root) {
 function pickMosque(m) {
   S.myMosque = { id: m.id, name: m.name, lat: m.lat, lng: m.lng, addr: m.addr };
   S.mosque.name = m.name; // يظهر أيضاً على شاشة التلفاز
-  save(); toast(`✓ ${m.name} أصبح مسجدك`);
+  save(); toast(`${m.name} أصبح مسجدك`);
 }
 
 function myMosqueCard() {

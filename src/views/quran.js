@@ -108,7 +108,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     history.replaceState(null, '', `#/read/${riwaya}/${page}`);
     const k = khatmaToday();
     if (k && S.khatma.riwaya === riwaya && page === k.to && !k.done) {
-      setTimeout(() => sheet('أحسنت! 🌙', `<p class="center">وصلت إلى نهاية وردك اليوم (صفحة ${k.to}).</p><button class="btn gold block" id="kd">${ic('check')} تسجيل الورد كمقروء</button>`, (w, close) => { $('#kd', w).onclick = () => { markTodayDone(); close(); toast('تقبّل الله منك'); }; }), 600);
+      setTimeout(() => sheet('أحسنت!', `<p class="center">وصلت إلى نهاية وردك اليوم (صفحة ${k.to}).</p><button class="btn gold block" id="kd">${ic('check')} تسجيل الورد كمقروء</button>`, (w, close) => { $('#kd', w).onclick = () => { markTodayDone(); close(); toast('تقبّل الله منك'); }; }), 600);
     }
   };
 
@@ -133,7 +133,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     page = p; render(dir); vibrate();
   };
   render();
-  if (!S.tipMark) { S.tipMark = 1; save(); setTimeout(() => toast('💡 اضغط على أي آية ثم «توقفت هنا» لحفظ موضعك'), 1200); }
+  if (!S.tipMark) { S.tipMark = 1; save(); setTimeout(() => toast('اضغط على أي آية ثم «توقفت هنا» لحفظ موضعك'), 1200); }
 
   // اللمس: السحب يميناً = الصفحة التالية (اتجاه المصحف)
   let sx = 0, sy = 0, st = 0;
@@ -209,7 +209,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
     const s = +a.dataset.s, n = +a.dataset.n;
     const txt = a.textContent.replace(/[٠-٩ ]+\s*$/, '').trim();
     sheet(`سورة ${q.suras[s - 1][0]} – الآية ${n}`, `<div class="aya-prev q-${riwaya}">${esc(a.textContent)}</div>
-      <button class="btn gold block" id="mk">${ic('bookmark', 18)} ${S.mark && S.mark.riwaya === riwaya && S.mark.s === s && S.mark.n === n ? 'هذا هو موضع توقفك ✓' : 'توقفت هنا – احفظ هذه الآية'}</button>
+      <button class="btn gold block" id="mk">${ic('bookmark', 18)} ${S.mark && S.mark.riwaya === riwaya && S.mark.s === s && S.mark.n === n ? 'هذا هو موضع توقفك' : 'توقفت هنا – احفظ هذه الآية'}</button>
       <div class="row-btns"><button class="btn" id="cp">نسخ</button><button class="btn" id="sh">${ic('share', 18)} مشاركة</button><button class="btn" id="ls">${ic('play', 18)} استماع للسورة</button></div>`, (w, close) => {
       const full = `﴿${txt}﴾ [${clean(q.suras[s - 1][0])}: ${n}]`;
       $('#cp', w).onclick = async () => { try { await navigator.clipboard.writeText(full); toast('تم النسخ'); } catch { toast('تعذّر النسخ'); } close(); };
@@ -217,7 +217,7 @@ export async function renderReader(root, riwaya = 'hafs', page = 1) {
       $('#ls', w).onclick = () => { startAudio(s); close(); };
       $('#mk', w).onclick = () => {
         S.mark = { riwaya, page, s, n, sura: q.suras[s - 1][0], t: Date.now() }; save(); vibrate(); close();
-        toast(`🔖 حُفظ موضعك: سورة ${clean(q.suras[s - 1][0])}، الآية ${n}`); render();
+        toast(`حُفظ موضعك: سورة ${clean(q.suras[s - 1][0])}، الآية ${n}`); render();
       };
       const obs = new MutationObserver(() => { if (!document.body.contains(w)) { a.classList.remove('sel'); obs.disconnect(); } });
       obs.observe(document.body, { childList: true });

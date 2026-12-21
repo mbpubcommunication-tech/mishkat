@@ -38,7 +38,7 @@ export function renderQibla(root) {
     dial.style.transform = `rotate(${-h}deg)`;
     const diff = Math.abs(((q - h + 540) % 360) - 180);
     $('#cmp', root).classList.toggle('aligned', diff < 4);
-    $('#qstat', root).textContent = diff < 4 ? 'أنت في اتجاه القبلة ✓' : `أدر الهاتف ${Math.round(diff)}°`;
+    $('#qstat', root).textContent = diff < 4 ? 'أنت في اتجاه القبلة' : `أدر الهاتف ${Math.round(diff)}°`;
     if (diff < 4) vibrate();
   };
   const start = async () => {
@@ -73,7 +73,7 @@ export function renderTasbih(root) {
   upd();
   $('#tb', root).onclick = () => {
     T.count++; T.total++; vibrate();
-    if (T.count >= T.target) { toast('أتممت ' + T.target + ' ✓'); navigator.vibrate?.([60, 40, 60]); T.count = 0; }
+    if (T.count >= T.target) { toast('أتممت ' + T.target + ''); navigator.vibrate?.([60, 40, 60]); T.count = 0; }
     save(); upd();
     const b = $('#tb', root); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
   };

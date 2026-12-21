@@ -26,7 +26,7 @@ export function renderSettings(root) {
     <h3 class="sec-t">${ic('bell', 18)} تنبيهات الأذان</h3>
     <div class="card">${PRAYERS.map((p) => `<label class="switch" tabindex="0"><span>${p.ar}</span><input type="checkbox" data-n="${p.key}" ${S.notify[p.key] ? 'checked' : ''}><i></i></label>`).join('')}</div>
 
-    <h3 class="sec-t">🌙 ثيم رمضان</h3>
+    <h3 class="sec-t">ثيم رمضان</h3>
     <div class="card"><p class="muted" style="margin:8px 0">يتغيّر شكل التطبيق والتلفاز تلقائياً عند دخول شهر رمضان</p><div class="seg" id="ramT">${[['auto', 'تلقائي'], ['on', 'مفعّل دائماً'], ['off', 'متوقف']].map(([k, v]) => `<button data-r="${k}" class="${(S.ramadanTheme || 'auto') === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
 
     <h3 class="sec-t">المظهر</h3>
@@ -49,7 +49,7 @@ export function renderSettings(root) {
   $('#langS', root).onclick = () => languageSheet();
   $('#loc', root).onclick = () => locationSheet(() => renderSettings(root));
   $('#theme', root).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.theme = b.dataset.t; save(); $$('#theme button', root).forEach((x) => x.classList.toggle('on', x === b)); window.dispatchEvent(new Event('mishkat:theme')); };
-  $('#ramT', root).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.ramadanTheme = b.dataset.r; save(); $$('#ramT button', root).forEach((x) => x.classList.toggle('on', x === b)); window.dispatchEvent(new Event('mishkat:theme')); toast(b.dataset.r === 'on' ? 'رمضان كريم 🌙' : 'تم الحفظ'); };
+  $('#ramT', root).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.ramadanTheme = b.dataset.r; save(); $$('#ramT button', root).forEach((x) => x.classList.toggle('on', x === b)); window.dispatchEvent(new Event('mishkat:theme')); toast(b.dataset.r === 'on' ? 'رمضان كريم' : 'تم الحفظ'); };
   $('#bgB', root).onclick = () => bgPicker();
   $('#saveB', root).onclick = () => {
     S.method = $('#method', root).value; S.asr = $('#asr', root).value; S.hijriOffset = +$('#hoff', root).value || 0; S.clock12 = $('#c12', root).checked;
@@ -60,6 +60,6 @@ export function renderSettings(root) {
     m.jumua = $('#jumua', root).value; m.blackout = +$('#blk', root).value || 0;
     m.announcements = $('#ann', root).value.split('\n').map((x) => x.trim()).filter(Boolean);
     m.adhanSound = $('#snd', root).checked; m.tvOnStart = $('#tvs', root).checked;
-    save(); scheduleAdhan(); toast('تم الحفظ ✓');
+    save(); scheduleAdhan(); toast('تم الحفظ');
   };
 }

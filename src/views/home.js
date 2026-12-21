@@ -37,7 +37,7 @@ export function renderHome(root) {
     <div class="date-line">${gregorian()}</div>
   </section>
 
-  ${ram ? `<section class="card ram-card"><div class="ram-t"><b>رمضان كريم 🌙</b>${hijriNum().m === 9 ? `<small>اليوم ${hijriNum().d} من رمضان</small>` : ""}</div>
+  ${ram ? `<section class="card ram-card"><div class="ram-t"><b>رمضان كريم</b>${hijriNum().m === 9 ? `<small>اليوم ${hijriNum().d} من رمضان</small>` : ""}</div>
     <div class="ram-c"><small id="ramL">الإفطار بعد</small><b id="ramC">--:--:--</b></div>
     <div class="ram-row"><span>الإمساك <b id="ramI">--:--</b></span><span>الإفطار <b id="ramF">--:--</b></span></div></section>` : ''}
   <section class="card prayers-card">
@@ -170,14 +170,14 @@ export function locationSheet(onDone) {
         let method;
         if (g?.cc) method = methodFor(g.cc);
         else { let best = CITIES[0], bd = 1e9; for (const c of CITIES) { const d = (c[2] - lat) ** 2 + (c[3] - lng) ** 2; if (d < bd) { bd = d; best = c; } } method = best[4]; }
-        apply({ lat, lng, name: g?.name || 'موقعي الحالي', region: g?.region, near: g?.near, country: g?.country, tz: deviceTz(), auto: 'gps' }, method, `📍 ${g?.name || 'تم تحديد موقعك'}${g?.region ? '، ' + g.region : ''}`);
+        apply({ lat, lng, name: g?.name || 'موقعي الحالي', region: g?.region, near: g?.near, country: g?.country, tz: deviceTz(), auto: 'gps' }, method, `${g?.name || 'تم تحديد موقعك'}${g?.region ? '، ' + g.region : ''}`);
       } catch { toast('تعذّر GPS – جرّب التحديد عبر الإنترنت أو ابحث عن مدينتك'); btn.innerHTML = `${ic('pin')} حاول مرة أخرى`; }
     };
     $('#ipb', w).onclick = async () => {
       const btn = $('#ipb', w); btn.textContent = 'جارٍ التحديد…';
       try {
         const g = await ipLocate();
-        apply({ lat: +g.lat.toFixed(4), lng: +g.lng.toFixed(4), name: g.name || 'موقعي', country: g.country, tz: deviceTz(), auto: 'ip' }, methodFor(g.cc), `📍 ${g.name}${g.country ? '، ' + g.country : ''}`);
+        apply({ lat: +g.lat.toFixed(4), lng: +g.lng.toFixed(4), name: g.name || 'موقعي', country: g.country, tz: deviceTz(), auto: 'ip' }, methodFor(g.cc), `${g.name}${g.country ? '، ' + g.country : ''}`);
       } catch { toast('تعذّر التحديد – تحقق من الإنترنت أو ابحث عن مدينتك'); btn.innerHTML = `${ic('tv', 18)} حاول مرة أخرى`; }
     };
   });
@@ -214,7 +214,7 @@ export async function refreshLocation() {
     const g = S.loc.auto === 'gps' ? await reverseGeocode(p.lat, p.lng) : p;
     S.loc = { ...S.loc, lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), name: g?.name || S.loc.name, region: g?.region, near: g?.near, country: g?.country, tz: deviceTz() };
     if (g?.cc) S.method = methodFor(g.cc);
-    save(); scheduleAdhan(); toast(`📍 تم تحديث موقعك: ${S.loc.name}`);
+    save(); scheduleAdhan(); toast(`تم تحديث موقعك: ${S.loc.name}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   } catch {}
 }

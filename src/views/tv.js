@@ -36,7 +36,7 @@ export function renderTV(root) {
     <div class="tv-bg" id="tvBg"></div><div class="tv-shade"></div>
     <header class="tv-head">
       <div class="tv-brand">${logoSVG({ id: 'tvl' })}<div><b>${esc(m.name)}</b><small id="tvLoc">${esc(S.loc?.name || '')}</small></div></div>
-      ${ram ? `<div class="tv-ram">🌙 رمضان كريم${hijriNum().m === 9 ? `<small>اليوم ${hijriNum().d} من رمضان</small>` : ""}</div>` : ''}
+      ${ram ? `<div class="tv-ram">رمضان كريم${hijriNum().m === 9 ? `<small>اليوم ${hijriNum().d} من رمضان</small>` : ""}</div>` : ''}
       <div class="tv-dates"><b id="tvG"></b><small id="tvH"></small></div>
       <div class="tv-tools"><button class="tv-exit" id="tvBgBtn" aria-label="الخلفية">${ic('layers', 20)}<span>الخلفية</span></button><button class="tv-exit" id="tvExit" aria-label="الرئيسية">${ic('home', 20)}<span>الرئيسية</span></button></div>
     </header>
@@ -177,7 +177,7 @@ export function applyTvBg(root) {
 }
 export function bgPicker(onDone) {
   const html = `<div class="bg-grid">${BGS.map(([k, n, d]) => `<button class="bg-sw ${ (S.tvBg || 'auto') === k ? 'on' : ''}" data-k="${k}">
-    <span class="bg-th ${k}" ${k.startsWith('bg') ? `style="background-image:url(${bgUrl(k + '-thumb.jpg')})"` : ''}>${k === 'auto' ? '🌙' : ''}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div>`;
+    <span class="bg-th ${k}" ${k.startsWith('bg') ? `style="background-image:url(${bgUrl(k + '-thumb.jpg')})"` : ''}>${k === 'auto' ? '' : ''}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div>`;
   sheet('خلفية الشاشة', html, (w, close) => {
     w.querySelector('.bg-grid').onclick = (e) => {
       const b = e.target.closest('.bg-sw'); if (!b) return;

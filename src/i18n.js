@@ -126,7 +126,7 @@ const RAW = `
 حفظ|Enregistrer|Save
 إلغاء اختيار هذا المسجد|Retirer cette mosquée|Remove this mosque
 تم الحفظ|Enregistré|Saved
-تم الحفظ ✓|Enregistré ✓|Saved ✓
+تم الحفظ|Enregistré|Saved
 المصحف الشريف|Le Saint Coran|The Holy Quran
 السور|Sourates|Surahs
 الأجزاء|Juz|Juz
@@ -141,9 +141,9 @@ const RAW = `
 حفص|Hafs|Hafs
 المظهر|Apparence|Display
 الفهرس|Index|Index
-أحسنت! 🌙|Bravo ! 🌙|Well done! 🌙
+أحسنت!|Bravo !|Well done!
 تسجيل الورد كمقروء|Marquer le wird comme lu|Mark portion as read
-💡 اضغط على أي آية ثم «توقفت هنا» لحفظ موضعك|💡 Touchez un verset puis « Je me suis arrêté ici » pour enregistrer votre position|💡 Tap any verse, then "I stopped here" to save your place
+اضغط على أي آية ثم «توقفت هنا» لحفظ موضعك|Touchez un verset puis « Je me suis arrêté ici » pour enregistrer votre position|Tap any verse, then "I stopped here" to save your place
 أزيلت العلامة|Marque-page retiré|Bookmark removed
 حُفظت الصفحة في العلامات|Page ajoutée aux marque-pages|Page bookmarked
 مظهر الصفحة|Apparence de la page|Page style
@@ -154,7 +154,7 @@ const RAW = `
 تعذّر تشغيل الصوت – تحقق من الاتصال بالإنترنت|Lecture audio impossible – vérifiez Internet|Can't play audio – check your connection
 جارٍ التشغيل|Lecture en cours|Playing
 الاستماع|Écoute|Listening
-هذا هو موضع توقفك ✓|C'est votre position enregistrée ✓|This is your saved place ✓
+هذا هو موضع توقفك|C'est votre position enregistrée|This is your saved place
 توقفت هنا – احفظ هذه الآية|Je me suis arrêté ici – enregistrer ce verset|I stopped here – save this verse
 نسخ|Copier|Copy
 مشاركة|Partager|Share
@@ -173,7 +173,7 @@ const RAW = `
 نظام 12 ساعة|Format 12 heures|12-hour clock
 تعديل المواقيت يدوياً (بالدقائق)|Ajuster les horaires (minutes)|Adjust times manually (minutes)
 تنبيهات الأذان|Alertes d'adhan|Adhan alerts
-🌙 ثيم رمضان|🌙 Thème Ramadan|🌙 Ramadan theme
+ثيم رمضان|Thème Ramadan|Ramadan theme
 يتغيّر شكل التطبيق والتلفاز تلقائياً عند دخول شهر رمضان|L'application et la TV changent d'apparence au début du Ramadan|The app and TV change their look when Ramadan begins
 تلقائي|Automatique|Automatic
 مفعّل دائماً|Toujours activé|Always on
@@ -191,7 +191,7 @@ const RAW = `
 اتجاه القبلة|Direction de la qibla|Qibla direction
 أمسك الهاتف بشكل أفقي وابتعد عن المعادن|Tenez le téléphone à plat, loin du métal|Hold the phone flat, away from metal
 تفعيل البوصلة|Activer la boussole|Enable compass
-أنت في اتجاه القبلة ✓|Vous êtes face à la qibla ✓|You are facing the qibla ✓
+أنت في اتجاه القبلة|Vous êtes face à la qibla|You are facing the qibla
 المسبحة|Tasbih|Tasbih
 المجموع الكلي:|Total :|Total:
 المساجد القريبة ومسجدي|Mosquées proches et ma mosquée|Nearby mosques & my mosque
@@ -224,7 +224,7 @@ const RAW = `
 مقترح الآن|Suggéré|Suggested
 إعادة|Réinitialiser|Reset
 عدّ|Compter|Count
-أتممت الأذكار، تقبّل الله منك 🌿|Adhkar terminés, qu'Allah les accepte 🌿|Adhkar complete, may Allah accept 🌿
+أتممت الأذكار، تقبّل الله منك|Adhkar terminés, qu'Allah les accepte|Adhkar complete, may Allah accept
 تمت إعادة العدّ|Compteur réinitialisé|Counter reset
 أذكار الصباح|Adhkar du matin|Morning adhkar
 أذكار المساء|Adhkar du soir|Evening adhkar
@@ -331,7 +331,7 @@ const RULES = [
   [/^أدر الهاتف (\d+)°$/, (m) => pick(`Tournez de ${m[1]}°`, `Turn ${m[1]}°`)],
   [/^لا توجد بوصلة في هذا الجهاز – اتجاه القبلة (\d+)° من الشمال$/, (m) => pick(`Pas de boussole – qibla à ${m[1]}° du nord`, `No compass – qibla is ${m[1]}° from north`)],
   [/^من (\d+)$/, (m) => `/ ${m[1]}`],
-  [/^أتممت (\d+) ✓$/, (m) => pick(`${m[1]} terminés ✓`, `${m[1]} done ✓`)],
+  [/^أتممت (\d+)$/, (m) => pick(`${m[1]} terminés`, `${m[1]} done`)],
   [/^الإصدار (\S+) · إنشاء شريف بوزيد$/, (m) => pick(`Version ${m[1]} · Créé par Chérif Bouzid`, `Version ${m[1]} · Created by Chérif Bouzid`)],
   [/^الموقع: (.+)$/, (m) => pick(`Position : ${m[1] === 'غير محدد' ? 'non définie' : m[1]}`, `Location: ${m[1] === 'غير محدد' ? 'not set' : m[1]}`)],
   [/^الجمعة: (\S+) · يمكنك تعديل دقائق الإقامة حسب مسجدك$/, (m) => pick(`Vendredi : ${m[1]} · ajustez les minutes d'iqama selon votre mosquée`, `Friday: ${m[1]} · adjust iqama minutes for your mosque`)],
@@ -339,9 +339,9 @@ const RULES = [
   [/^جارٍ البحث عن المساجد حول (.*)…$/, (m) => pick(`Recherche des mosquées autour de ${m[1]}…`, `Searching mosques around ${m[1]}…`)],
   [/^([\d.]+) (م|كم)$/, (m) => `${m[1]} ${m[2] === 'م' ? 'm' : 'km'}`],
   [/^([\d.]+) (م|كم) · (.+)$/, (m) => `${m[1]} ${m[2] === 'م' ? 'm' : 'km'} · ${m[3]}`],
-  [/^✓ (.+) أصبح مسجدك$/, (m) => pick(`✓ ${m[1]} est votre mosquée`, `✓ ${m[1]} is now your mosque`)],
-  [/^📍 تم تحديث موقعك: (.+)$/, (m) => pick(`📍 Position mise à jour : ${m[1]}`, `📍 Location updated: ${m[1]}`)],
-  [/^🔖 حُفظ موضعك: سورة (.+)، الآية (\d+)$/, (m) => pick(`🔖 Position enregistrée : sourate ${m[1]}, verset ${m[2]}`, `🔖 Place saved: surah ${m[1]}, verse ${m[2]}`)],
+  [/^(.+) أصبح مسجدك$/, (m) => pick(`${m[1]} est votre mosquée`, `${m[1]} is now your mosque`)],
+  [/^تم تحديث موقعك: (.+)$/, (m) => pick(`Position mise à jour : ${m[1]}`, `Location updated: ${m[1]}`)],
+  [/^حُفظ موضعك: سورة (.+)، الآية (\d+)$/, (m) => pick(`Position enregistrée : sourate ${m[1]}, verset ${m[2]}`, `Place saved: surah ${m[1]}, verse ${m[2]}`)],
   [/^لديك آخر إصدار \((.+)\)$/, (m) => pick(`Vous avez la dernière version (${m[1]})`, `You have the latest version (${m[1]})`)],
   [/^الإصدار$/, () => 'Version'],
   [/^من مشكاة جاهز \(لديك (.+)\)\.$/, (m) => pick(`de Mishkat est disponible (vous avez ${m[1]}).`, `of Mishkat is available (you have ${m[1]}).`)],

@@ -35,8 +35,8 @@ ol{padding:0 22px 0 0;margin:8px 0;line-height:1.9;font-size:16.5px}
 
 <!-- أندرويد -->
 <div class="card hide" id="android">
-  <h2>📱 أندرويد</h2>
-  <a class="btn" id="apk" href="https://github.com/mbpubcommunication-tech/mishkat/releases/latest/download/Mishkat.apk">⬇️ تحميل التطبيق (APK)</a>
+  <h2>أندرويد</h2>
+  <a class="btn" id="apk" href="https://github.com/mbpubcommunication-tech/mishkat/releases/latest/download/Mishkat.apk">تحميل التطبيق (APK)</a>
   <p class="muted" style="text-align:center">بدأ التحميل تلقائياً… إن لم يبدأ اضغط على الزر</p>
   <ol>
     <li>افتح الملف <b>Mishkat.apk</b> بعد انتهاء التحميل.</li>
@@ -48,7 +48,7 @@ ol{padding:0 22px 0 0;margin:8px 0;line-height:1.9;font-size:16.5px}
 
 <!-- آيفون -->
 <div class="card hide" id="ios">
-  <h2>🍎 آيفون</h2>
+  <h2>آيفون</h2>
   <ol>
     <li>تأكد أنك فتحت هذه الصفحة في <b>Safari</b>.</li>
     <li>اضغط زر <b>المشاركة</b> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0a7aff" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> أسفل الشاشة.</li>
@@ -61,8 +61,8 @@ ol{padding:0 22px 0 0;margin:8px 0;line-height:1.9;font-size:16.5px}
 
 <!-- حاسوب / غير معروف -->
 <div class="both hide" id="other">
-  <div class="card"><h2>📱 أندرويد / 📺 التلفاز</h2><a class="btn" href="https://github.com/mbpubcommunication-tech/mishkat/releases/latest/download/Mishkat.apk">⬇️ تحميل APK</a><p class="muted">على التلفاز: استعمل تطبيق Downloader.</p></div>
-  <div class="card"><h2>🍎 آيفون</h2><p>افتح هذه الصفحة على الآيفون في Safari، ثم «مشاركة» ← «إضافة إلى الشاشة الرئيسية».</p><a class="btn alt" href="./">فتح التطبيق في المتصفح</a></div>
+  <div class="card"><h2>أندرويد / التلفاز</h2><a class="btn" href="https://github.com/mbpubcommunication-tech/mishkat/releases/latest/download/Mishkat.apk">تحميل APK</a><p class="muted">على التلفاز: استعمل تطبيق Downloader.</p></div>
+  <div class="card"><h2>آيفون</h2><p>افتح هذه الصفحة على الآيفون في Safari، ثم «مشاركة» ← «إضافة إلى الشاشة الرئيسية».</p><a class="btn alt" href="./">فتح التطبيق في المتصفح</a></div>
 </div>
 
 <div class="foot">صدقة جارية على روح والدي، رحمه الله<small>إنشاء شريف بوزيد</small></div>
@@ -79,7 +79,7 @@ ol{padding:0 22px 0 0;margin:8px 0;line-height:1.9;font-size:16.5px}
   } else if (ios) {
     show('ios');
     const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//i.test(ua) || !/Safari/i.test(ua);
-    if (inApp) document.querySelector('#ios ol li').innerHTML = '⚠️ أنت داخل تطبيق آخر: اضغط <b>…</b> أو <b>⋯</b> ثم <b>فتح في Safari</b>.';
+    if (inApp) document.querySelector('#ios ol li').innerHTML = 'أنت داخل تطبيق آخر: اضغط <b>…</b> أو <b>⋯</b> ثم <b>فتح في Safari</b>.';
   } else {
     show('other');
   }

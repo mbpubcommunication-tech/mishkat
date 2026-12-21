@@ -37,7 +37,7 @@ export async function renderAthkar(root, id) {
   const upd = () => {
     const total = cat.items.length, done = prog.c.filter((x) => x === 0).length;
     $('#apb', root).style.width = (done / total) * 100 + '%';
-    $('#apt', root).textContent = done === total ? 'أتممت الأذكار، تقبّل الله منك 🌿' : `${done} من ${total}`;
+    $('#apt', root).textContent = done === total ? 'أتممت الأذكار، تقبّل الله منك' : `${done} من ${total}`;
   };
   upd();
   root.onclick = (e) => {
